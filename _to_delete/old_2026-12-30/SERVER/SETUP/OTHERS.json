@@ -1,0 +1,53 @@
+{
+  "ID": "OTHERS",
+  "LABEL": "Others",
+  "NOTE": "Any other device, you enter its values yourself",
+  "STEPS": [
+    {
+      "ID": "WAY",
+      "LABEL": "Start with",
+      "OPTIONS": [
+        {
+          "ID": "RTU",
+          "LABEL": "Own values, Modbus RTU",
+          "SET": {"PROTOCOL": "MODBUS_RTU"},
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "VALUE_1", "LABEL": "Value 1", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+              {"NAME": "VALUE_2", "LABEL": "Value 2", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+            ]
+          }
+        },
+        {
+          "ID": "ASCII",
+          "LABEL": "Own values, Modbus ASCII",
+          "SET": {"PROTOCOL": "MODBUS_ASCII"},
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "VALUE_1", "LABEL": "Value 1", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+              {"NAME": "VALUE_2", "LABEL": "Value 2", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+            ]
+          }
+        },
+        {
+          "ID": "TCP",
+          "LABEL": "Own values, Modbus TCP",
+          "SET": {"PORT": "TCP"},
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "VALUE_1", "LABEL": "Value 1", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+              {"NAME": "VALUE_2", "LABEL": "Value 2", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+            ]
+          }
+        },
+        {
+          "ID": "PINS",
+          "LABEL": "Pins of this device",
+          "NOTE": "Records the inputs and outputs of this board",
+          "TEMPLATE": "BOARD-IO",
+          "SET": {"PORT": "BOARD"}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+
+let parameterValue = 20; // Initial value
+
+app.get("/PID_LIVE_DATA", (req, res) => {
+  const setValue = 102.2; 
+  const step = 0.5; 
+
+  if (parameterValue + step <= setValue) {
+    parameterValue += step;
+  } else {
+    parameterValue = 20;
+  }
+
+  const data = {
+    "SLAVE_COUNT": 1,
+    "SLAVE_1": {
+      "SLAVE_ID": 1,
+      "SLAVE_NO": 1,
+      "SLAVE_MAKE": "AUTONICS",
+      "SLAVE_MODEL": "TK4S",
+      "DEVICE_NAME": "DIV-01",
+      "DEVICE_BATCH_ID": "B1001",
+      "DECIMAL_POINT_INTEGER": 100,
+      "SLIDE_1": {
+        "SLIDE_HEADER": "DEFAULT",
+        "PARAMETER_1": {
+          "RUN_STOP_STATE": 1,
+          "PARAMETER_VALUE": parameterValue.toFixed(1), // Keep one decimal
+          "SET_VALUE": setValue.toFixed(1),
+          "INDICATOR_UNIT": 0,
+          "INDICATOR_UNIT_STR": "°C",
+          "HEATING_SIDE_MV": "0.0 ",
+          "COOLING_SIDE_MV": "0.0 ",
+          "SOFT_ALARM_ALERT": "ALERT_NORMAL",
+          "SOFT_ALARM_THRESHOLD": "10-30--ENABLE",
+          "INDICATOR_AL1": 0,
+          "INDICATOR_AL2": 0,
+          "INDICATOR_OUT_1": 0,
+          "INDICATOR_OUT_2": 0,
+          "INDICATOR_MAN": 0
+        }
+      }
+    }
+  };
+  res.setHeader("Content-Type", "application/json");
+  res.status(200).json(data);
+
+});

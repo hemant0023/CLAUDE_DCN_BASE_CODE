@@ -1,0 +1,893 @@
+/*
+ * PUMP_CONTROL.c - Smart Tea Garden Dewatering
+ *
+ * Simple AUTO / MANUAL pump controller. One file; no new header or NVS
+ * configuration. Use the existing TCA9555, SD, JWT and HTTP modules.
+ *
+ * TCA9555: C1-C4 = floats (2/3/4/5 ft), C5 = AUTO(0)/MANUAL(1),
+ * C6-C8 = manual switches, C9-C11 = relay outputs, 
+ * C12 = AP LED,  C13 = uplink LED, C14 = boot LED, C15 = alarm, C16 unused.
+ * 
+ * Configure direction and INVERT_LOGIC in TCA9555_GPIO_EXT.c.
+ * Output DEFAULT_LEVEL must be logical 0. Do not start another TCA task.
+ * Add this file to CMakeLists.txt SRCS in place of the previous pump file.
+ * Call PUMP_SYSTEM_Start() once after I2C/TCA/SD initialization.
+ * Public declarations (copy to main.c if needed):
+ * extern esp_err_t PUMP_SYSTEM_Start(bool (*)(void), void (*)(void),
+ *                                    bool (*)(void), void (*)(const char [4][21]));
+ * 
+ * extern void PUMP_SYSTEM_LevelUpdate(float feet, bool valid);
+ * extern void PUMP_SYSTEM_NetworkUpdate(bool ap, bool uplink);
+ * extern cJSON *PUMP_SYSTEM_StatusJSON(void);
+ * extern esp_err_t PUMP_HTTP_Register(httpd_handle_t server);
+ * 
+ * Feed calibrated water depth via PUMP_SYSTEM_LevelUpdate().
+ * Feed communication status via PUMP_SYSTEM_NetworkUpdate().
+ * Register PUMP_HTTP_Register(server) after HTTP server creation.
+ *
+ * SAFETY: Keep the independent motor-enable gate OFF before TCA init.
+ * The TCA driver must preload OFF output latches before output direction.
+ * Real motors require correctly wired independent overload, phase-loss,
+ * dry-run, E-stop and hardware watchdog protection. Never use an ordinary
+ * latched GPIO as the watchdog gate. Callbacks must be nonblocking and
+ * independent of I2C. NULL callbacks are for disconnected bench testing.
+ * The relay commands reported here are not contactor/motor feedback.
+ */
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
+#include <sys/stat.h>
+
+
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/semphr.h"
+#include "freertos/queue.h"
+#include "esp_timer.h"
+#include "esp_log.h"
+#include "esp_http_server.h"
+#include "cJSON.h"
+#include "TCA9555_GPIO_EXT.h"
+#include "SD_CARD.h"
+#include "USERS_AUTH_API.h"
+
+
+#define PUMP_POLL_MS             100
+#define PUMP_DEBOUNCE_SAMPLES    3
+#define PUMP_MIN_OFF_MS          60000
+#define PUMP_START_GAP_MS        10000
+#define PUMP_LEVEL_TIMEOUT_MS    3000
+#define PUMP_LEVEL_TOLERANCE     0.35f
+#define PUMP_MAX_LEVEL           8.0f
+#define PUMP_HIGH_LEVEL          6.0f
+#define PUMP_CRITICAL_LEVEL      7.0f
+
+/* Change these constants after safe field commissioning. */
+#define PUMP_ENABLE_MOTORS       0
+#define PUMP_ENABLE_REMOTE_MODE  0
+
+#define M1_ON_FEET    3.0f
+#define M1_OFF_FEET   3.0f
+
+#define M2_ON_FEET    4.0f
+#define M2_OFF_FEET   3.5f
+
+#define M3_ON_FEET    5.0f
+#define M3_OFF_FEET   4.5f
+
+#define PUMP_LOG_FILE MOUNT_POINT "/PUMP_EVENT.csv"
+#define PUMP_LOG_OLD  MOUNT_POINT "/PUMP_EVENT_OLD.csv"
+#define PUMP_LOG_LIMIT (2 * 1024 * 1024)
+/* One simple status record for monitoring, logging and LCD. */
+typedef struct{
+
+    bool SENSOR[4];  // S1-S4
+    bool SWITCH[3];  // Manual motor switches
+    bool MOTOR[3];   // Relay commands (not motor feedback)
+    bool MANUAL, PHYSICAL_MANUAL, REMOTE;
+    bool INPUT_READY, OUTPUT_KNOWN;
+    bool IO_ERROR, SENSOR_ERROR, LEVEL_MISMATCH, INTERLOCK_ERROR;
+    bool LEVEL_VALID, LEVEL_TOO_LOW, LEVEL_TOO_HIGH, CRITICAL_LEVEL;
+    bool AP, UPLINK;
+    float LEVEL_FEET;
+} PUMP_STATUS_t;
+
+
+static const char *PUMP_TAG = "PUMP_CONTROL";
+static PUMP_STATUS_t PUMP_STATUS;
+static SemaphoreHandle_t PUMP_LOCK, PUMP_SD_LOCK;
+static QueueHandle_t PUMP_LOG_QUEUE;
+static bool PUMP_STARTED;
+static uint32_t PUMP_LOG_ERRORS;
+
+static float PUMP_LEVEL;
+static bool PUMP_LEVEL_VALID;
+static uint64_t PUMP_LEVEL_TIME;
+
+static bool PUMP_AP, PUMP_UPLINK;
+static bool REMOTE_ACTIVE, REMOTE_MANUAL;
+static uint64_t REMOTE_UNTIL;
+static unsigned REMOTE_REQUESTS;
+static char REMOTE_USER[16] = "LOCAL";
+
+/* Independent hardware gate; not a general TCA output. */
+static bool (*PUMP_SafetyOK)(void);
+static void (*PUMP_GateOff)(void);
+static bool (*PUMP_GateKick)(void);
+static void (*PUMP_LCD_Write)(const char lines[4][21]);
+
+
+/* --------------------- 1. SIMPLE CONTROL LOGIC --------------------- */
+
+static bool PUMP_SensorError(const PUMP_STATUS_t *p){
+
+    // S2 requires S1, S3 requires S2, S4 requires S3.
+    return (p->SENSOR[1] && !p->SENSOR[0] ) || ( p->SENSOR[2] && !p->SENSOR[1] ) || (p->SENSOR[3] && !p->SENSOR[2] );
+}
+
+static bool PUMP_LevelMismatch(const PUMP_STATUS_t *p){
+    
+    const float height[4] = {2, 3, 4, 5};
+    if (!p->LEVEL_VALID || !p->INPUT_READY) return false;
+
+    for (int i = 0; i < 4; i++){
+        if ( p->SENSOR[i] && p->LEVEL_FEET <  height[i] - PUMP_LEVEL_TOLERANCE) return true;
+        if (!p->SENSOR[i] && p->LEVEL_FEET >  height[i] + PUMP_LEVEL_TOLERANCE) return true;
+    }
+
+    return false;
+}
+
+static void PUMP_AutoControl(const PUMP_STATUS_t *p, bool demand[3]) {
+   
+    float level = p->LEVEL_FEET;
+
+    // Motor 1: ON at 3 ft, OFF below 3 ft.
+    if (p->SENSOR[1] && level >= M1_ON_FEET){
+        demand[0] = true;
+    } else if (level < M1_OFF_FEET){
+        demand[0] = false;
+    }
+
+    // Motor 2: ON at 4 ft, OFF at or below 3.5 ft.
+    if (p->SENSOR[2] && level >= M2_ON_FEET){
+        demand[1] = true;
+    } else if (level <= M2_OFF_FEET) {
+        demand[1] = false;
+    }
+
+    // Motor 3: ON at 5 ft, OFF at or below 4.5 ft.
+    if (p->SENSOR[3] && level >= M3_ON_FEET){
+        demand[2] = true;
+    } else if (level <= M3_OFF_FEET) {
+        demand[2] = false;
+    }
+
+    // AUTO only: upper stages depend on lower stages.
+    if (!demand[0]) {
+        demand[1] = false;
+    }
+    if (!demand[1]) {
+        demand[2] = false;
+    }
+}
+
+static void PUMP_ManualControl(const PUMP_STATUS_t *p, bool demand[3], bool armed[3]) {
+    for (int i = 0; i < 3; i++) {
+        // After mode change, boot or a fault, switch OFF then ON.
+        if (!p->SWITCH[i]) {
+            armed[i] = true;
+        }
+        demand[i] = p->SWITCH[i] && armed[i];
+    }
+}
+
+static bool PUMP_Allowed(const PUMP_STATUS_t *p) {
+    return p->INPUT_READY && !p->IO_ERROR && !p->INTERLOCK_ERROR &&
+           !p->SENSOR_ERROR && !p->LEVEL_MISMATCH && !p->LEVEL_TOO_LOW &&
+           (p->MANUAL || p->LEVEL_VALID);
+}
+
+static bool PUMP_Alarm(const PUMP_STATUS_t *p) {
+    return p->IO_ERROR || p->SENSOR_ERROR || p->LEVEL_MISMATCH ||
+           !p->LEVEL_VALID || p->INTERLOCK_ERROR || p->LEVEL_TOO_HIGH ||
+           (p->MANUAL && p->LEVEL_TOO_LOW &&
+            (p->SWITCH[0] || p->SWITCH[1] || p->SWITCH[2]));
+}
+
+static const char *PUMP_ErrorText(const PUMP_STATUS_t *p){
+
+    if (p->IO_ERROR)         return "TCA I2C ERROR";
+    if (p->INTERLOCK_ERROR)  return "SAFETY INTERLOCK";
+    if (!p->INPUT_READY)     return "WAITING FOR INPUT";
+    if (p->SENSOR_ERROR)     return "FLOAT SEQUENCE";
+    if (p->LEVEL_MISMATCH)   return "LEVEL MISMATCH";
+    if (p->CRITICAL_LEVEL)   return "CRITICAL LEVEL";
+    if (p->LEVEL_TOO_HIGH)   return "HIGH LEVEL";
+    if (!p->LEVEL_VALID)     return "ULTRASONIC INVALID";
+    if (p->LEVEL_TOO_LOW)    return "LOW LEVEL";
+    return "NORMAL";
+}
+
+/* Return event reason, or NULL if nothing relevant changed. */
+static const char *PUMP_EventReason(const PUMP_STATUS_t *a, const PUMP_STATUS_t *b) {
+
+    if (a->MANUAL != b->MANUAL || a->PHYSICAL_MANUAL != b->PHYSICAL_MANUAL || a->REMOTE != b->REMOTE) return "MODE_CHANGE";
+    if (memcmp(a->SENSOR, b->SENSOR, sizeof(a->SENSOR))) return "SENSOR_CHANGE";
+    if (memcmp(a->SWITCH, b->SWITCH, sizeof(a->SWITCH))) return "SWITCH_CHANGE";
+    if (memcmp(a->MOTOR, b->MOTOR, sizeof(a->MOTOR)))    return  "RELAY_CHANGE";
+
+    if (a->INPUT_READY != b->INPUT_READY || a->OUTPUT_KNOWN != b->OUTPUT_KNOWN ||
+        a->IO_ERROR != b->IO_ERROR || a->SENSOR_ERROR != b->SENSOR_ERROR ||
+        a->LEVEL_VALID != b->LEVEL_VALID || a->LEVEL_MISMATCH != b->LEVEL_MISMATCH ||
+        a->LEVEL_TOO_LOW != b->LEVEL_TOO_LOW || a->LEVEL_TOO_HIGH != b->LEVEL_TOO_HIGH ||
+        a->CRITICAL_LEVEL != b->CRITICAL_LEVEL ||
+        a->INTERLOCK_ERROR != b->INTERLOCK_ERROR) return "STATUS_CHANGE";
+
+    if (a->AP != b->AP || a->UPLINK != b->UPLINK) return "NETWORK_CHANGE";
+    return NULL;
+}
+
+
+
+static uint64_t PUMP_Now(void) {
+
+    return esp_timer_get_time() / 1000;
+}
+
+static void PUMP_Disable(void){
+
+    if (PUMP_GateOff) {
+        PUMP_GateOff();
+    }
+}
+
+static bool PUMP_HardwareSafe(void) {
+    return PUMP_SafetyOK && PUMP_GateOff && PUMP_GateKick && PUMP_SafetyOK();
+}
+
+/* --------------------- 2. EXISTING TCA9555 DRIVER ------------------- */
+
+static bool PUMP_CheckPins(void){
+
+    if (!TCA.INITIALIZED || TCA.CONFIG0 != 0xff || (TCA.CONFIG1 & 0x7f) != 0 || TCA.POLARITY0 || TCA.POLARITY1){
+        ESP_LOGE(PUMP_TAG, "TCA9555 not initialized or misconfigured");
+        return false;
+    }
+
+    for (int i = 0; i < 8; i++) {
+        if (!TCA.PIN[i].ENABLED || TCA.PIN[i].MODE != PIN_INPUT){
+            ESP_LOGE(PUMP_TAG, "TCA9555 input pin %d misconfigured", i);
+            return false;
+        } 
+    }
+
+    // for (int i = 8; i < 15; i++) {
+    //     if (!TCA.PIN[i].ENABLED || TCA.PIN[i].MODE != PIN_OUTPUT || TCA.PIN[i].DEFAULT_LEVEL){
+    //         ESP_LOGE(PUMP_TAG, "TCA9555 output pin %d misconfigured", i);
+    //         return false;
+    //     }
+    // }
+
+    return true;
+}
+
+/* Read 8 logical input pins, debounce each independently. */
+static bool PUMP_ReadInputs(PUMP_STATUS_t *p){
+
+    static bool candidate[8], stable[8];
+    static unsigned count[8];
+
+    if (!PUMP_CheckPins() || TCA9555_ReadInputs() != ESP_OK) return false;
+
+    static bool initialized[8];
+    p->INPUT_READY = true;
+
+    for (int i = 0; i < 8; i++) {
+        bool value = TCA9555_READ_INPUT_PIN(C1 + i);
+        if (value != candidate[i]) {
+            candidate[i] = value;
+            count[i] = 1;
+        } else if (count[i] < PUMP_DEBOUNCE_SAMPLES){
+            count[i]++;
+        }
+
+        if (count[i] >= PUMP_DEBOUNCE_SAMPLES) {
+            stable[i] = candidate[i];
+            initialized[i] = true;
+        }
+        if (!initialized[i]) {
+            p->INPUT_READY = false;
+        }
+    }
+
+    p->SENSOR[0] = stable[0];    // C1 = 2 ft
+    p->SENSOR[1] = stable[1];    // C2 = 3 ft
+    p->SENSOR[2] = stable[2];    // C3 = 4 ft
+    p->SENSOR[3] = stable[3];    // C4 = 5 ft
+    p->PHYSICAL_MANUAL = stable[4];
+    p->SWITCH[0] = stable[5];    // C6
+    p->SWITCH[1] = stable[6];    // C7
+    p->SWITCH[2] = stable[7];    // C8
+    return true;
+}
+
+/* Readback is the expander pin, not the contactor auxiliary contact. */
+static bool PUMP_VerifyMotors(const bool motor[3]) {
+    for (int i = 0; i < 3; i++) {
+        if (TCA9555_READ_INPUT_PIN(C9 + i) != motor[i]) return false;
+    }
+    return true;
+}
+
+static bool PUMP_WriteOutputs(PUMP_STATUS_t *p, const bool next[3], bool first) {
+    // Stop in reverse order, start in forward order.
+    for (int i = 2; i >= 0; i--) {
+        if (!next[i] && (first || p->MOTOR[i])) {
+            if (TCA9555_WITE_OUTPUT(C9 + i, false) != ESP_OK) return false;
+        }
+    }
+    for (int i = 0; i < 3; i++) {
+        if (next[i] && !p->MOTOR[i]) {
+            if (TCA9555_WITE_OUTPUT(C9 + i, true) != ESP_OK) return false;
+        }
+    }
+
+    const bool led[4] = {p->AP, p->UPLINK, true, PUMP_Alarm(p)};
+    static bool previous_led[4];
+    for (int i = 0; i < 4; i++) {
+        if (first || led[i] != previous_led[i]) {
+            if (TCA9555_WITE_OUTPUT(C12 + i, led[i]) != ESP_OK) return false;
+            previous_led[i] = led[i];
+        }
+    }
+
+    if (TCA9555_ReadInputs() != ESP_OK || !PUMP_VerifyMotors(next)) return false;
+
+    memcpy(p->MOTOR, next, sizeof(p->MOTOR));
+    p->OUTPUT_KNOWN = true;
+    return true;
+}
+
+static void PUMP_IOError(PUMP_STATUS_t *p){
+
+    PUMP_Disable();                  // Independent of the failed I2C bus.
+    p->IO_ERROR =     true;         // Latched until reboot.
+    p->OUTPUT_KNOWN = false;        // Never claim successful stop on bus error.
+    p->INPUT_READY = false;
+    memset(p->MOTOR, 0, sizeof(p->MOTOR));
+
+    // Best effort: all relays OFF and alarm ON.
+    if (PUMP_CheckPins()){
+        for (int i = 2; i >= 0; i--) {
+            TCA9555_WITE_OUTPUT(C9 + i, false); // RELAY OFF 
+        }
+
+        TCA9555_WITE_OUTPUT(C15, true); // ALARM ON 
+    }
+}
+
+/* --------------------- 3. EVENT RECORD / LCD ----------------------- */
+
+typedef struct {
+    PUMP_STATUS_t status;
+    time_t timestamp;
+    char user[16];
+    const char *reason;          // Constant event name.
+} PUMP_EVENT_t;
+
+static void PUMP_LogError(void) {
+    xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+    PUMP_LOG_ERRORS++;
+    xSemaphoreGive(PUMP_LOCK);
+}
+
+/* SD access is outside the control loop. Each event is one CSV row. */
+static bool PUMP_WriteLog(const PUMP_EVENT_t *event){
+
+    if (!SD_CARD_INITALIZE_SUCCESS_FLAG) return false;
+
+    struct stat st;
+    if (stat(PUMP_LOG_FILE, &st) == 0 && st.st_size >= PUMP_LOG_LIMIT){
+        remove(PUMP_LOG_OLD);
+         if (rename(PUMP_LOG_FILE, PUMP_LOG_OLD) != 0) return false;
+    }
+
+    FILE *f = fopen(PUMP_LOG_FILE, "a");
+    if (!f) return false;
+
+    const PUMP_STATUS_t *p = &event->status;
+    bool ok = true;
+    if (ftell(f) == 0) {
+        ok = fprintf(f, "TIME,EVENT,MODE,PHYSICAL_MODE,REMOTE,USER,S1,S2,S3,S4,"
+                        "SW1,SW2,SW3,M1,M2,M3,OUTPUT_KNOWN,INPUT_READY,FEET,"
+                        "LEVEL_VALID,IO_ERROR,SENSOR_ERROR,MISMATCH,LOW,HIGH,"
+                        "CRITICAL,INTERLOCK,AP,UPLINK,ALARM\n") >= 0;
+    }
+
+    char date[32] = "RTC_NOT_SET";
+    struct tm tm_now;
+    if (event->timestamp > 1700000000 && localtime_r(&event->timestamp, &tm_now)) {
+        strftime(date, sizeof(date), "%Y-%m-%d %H:%M:%S", &tm_now);
+    }
+
+    if (fprintf(f, "%s,%s,%s,%s,%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,"
+                   "%d,%d,%.2f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%s\n",
+                date, event->reason, p->MANUAL ? "MANUAL" : "AUTO",
+                p->PHYSICAL_MANUAL ? "MANUAL" : "AUTO", p->REMOTE, event->user,
+                p->SENSOR[0], p->SENSOR[1], p->SENSOR[2], p->SENSOR[3],
+                p->SWITCH[0], p->SWITCH[1], p->SWITCH[2],
+                p->MOTOR[0], p->MOTOR[1], p->MOTOR[2],
+                p->OUTPUT_KNOWN, p->INPUT_READY, p->LEVEL_FEET,
+                p->LEVEL_VALID, p->IO_ERROR, p->SENSOR_ERROR, p->LEVEL_MISMATCH,
+                p->LEVEL_TOO_LOW, p->LEVEL_TOO_HIGH, p->CRITICAL_LEVEL, p->INTERLOCK_ERROR,
+                p->AP, p->UPLINK, PUMP_ErrorText(p)) < 0) {
+        ok = false;
+    }
+    if (fclose(f) != 0) {
+        ok = false;
+    }
+    return ok;
+}
+
+static void PUMP_Display(const PUMP_STATUS_t *p){ 
+
+    if (!PUMP_LCD_Write) return;
+
+    char lines[4][21];
+    if (p->LEVEL_VALID) {
+        snprintf(lines[0], 21, "%s  %5.2f ft", p->MANUAL ? "MANUAL" : "AUTO",
+                 p->LEVEL_FEET);
+    } else {
+        snprintf(lines[0], 21, "%s  LEVEL:---", p->MANUAL ? "MANUAL" : "AUTO");
+    }
+    snprintf(lines[1], 21, "S1:%d S2:%d S3:%d S4:%d",
+             p->SENSOR[0], p->SENSOR[1], p->SENSOR[2], p->SENSOR[3]);
+    if (p->OUTPUT_KNOWN) {
+        snprintf(lines[2], 21, "R1:%d R2:%d R3:%d", p->MOTOR[0], p->MOTOR[1], p->MOTOR[2]);
+    } else {
+        snprintf(lines[2], 21, "OUTPUT UNKNOWN");
+    }
+    snprintf(lines[3], 21, "%s", PUMP_ErrorText(p));
+
+    // Space-pad every LCD row to erase previously displayed characters.
+    for (int i = 0; i < 4; i++) {
+        size_t n = strlen(lines[i]);
+        memset(lines[i] + n, ' ', 20 - n);
+        lines[i][20] = 0;
+    }
+    PUMP_LCD_Write(lines);
+}
+
+static void PUMP_LogTask(void *arg) {
+   
+    (void)arg;
+    PUMP_EVENT_t event;
+
+    while (1) {
+        if (xQueueReceive(PUMP_LOG_QUEUE, &event, pdMS_TO_TICKS(500)) == pdTRUE){
+            xSemaphoreTake(PUMP_SD_LOCK, portMAX_DELAY);
+
+            bool written = PUMP_WriteLog(&event);
+            xSemaphoreGive(PUMP_SD_LOCK);
+            if (!written) {
+                PUMP_LogError();
+                ESP_LOGE(PUMP_TAG, "SD event record failed");
+            }
+        }
+
+        // LCD refresh is independent of event logging.
+        xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+        PUMP_STATUS_t snapshot = PUMP_STATUS;
+        xSemaphoreGive(PUMP_LOCK);
+        PUMP_Display(&snapshot);
+    }
+}
+
+/* --------------------- 4. MAIN PUMP LOOP --------------------------- */
+
+static void PUMP_ControlTask(void *arg){
+    
+    (void)arg;
+    PUMP_STATUS_t p = {0}, previous = {0};
+    bool demand[3] = {0};
+    bool manual_armed[3] = {0};
+    bool first = true;
+    bool gate_fault = false;
+    unsigned previous_requests = 0;
+    uint64_t last_stop[3] = {PUMP_Now(), PUMP_Now(), PUMP_Now()};
+    uint64_t last_start = 0;
+    PUMP_Disable();
+
+
+    while (1) {
+        uint64_t now = PUMP_Now();
+        bool old_physical = p.PHYSICAL_MANUAL;
+        bool old_manual = p.MANUAL;
+
+        // 1. Read switches and floats. Never resume automatically on I2C error.
+        if (!p.IO_ERROR){
+            if (!PUMP_ReadInputs(&p) || (!first && !PUMP_VerifyMotors(p.MOTOR))){
+                 PUMP_IOError(&p);
+            }
+        }
+
+        // 2. Take a snapshot of ultrasonic, network and remote inputs.
+        char user[16] = "LOCAL";
+        xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+        if ((p.INPUT_READY && p.PHYSICAL_MANUAL != old_physical) || now >= REMOTE_UNTIL) {
+            REMOTE_ACTIVE = false;
+        }
+        unsigned requests = REMOTE_REQUESTS;
+        now = PUMP_Now();
+        p.REMOTE = REMOTE_ACTIVE;
+        p.MANUAL = REMOTE_ACTIVE ? REMOTE_MANUAL : p.PHYSICAL_MANUAL;
+        if (REMOTE_ACTIVE) {
+            snprintf(user, sizeof(user), "%s", REMOTE_USER);
+        }
+        p.LEVEL_VALID = PUMP_LEVEL_VALID && isfinite(PUMP_LEVEL) && PUMP_LEVEL >= 0 && PUMP_LEVEL <= PUMP_MAX_LEVEL &&
+                        now >= PUMP_LEVEL_TIME && now - PUMP_LEVEL_TIME <= PUMP_LEVEL_TIMEOUT_MS;
+        p.LEVEL_FEET = p.LEVEL_VALID ? PUMP_LEVEL : 0;
+        p.AP = PUMP_AP;
+        p.UPLINK = PUMP_UPLINK;
+        xSemaphoreGive(PUMP_LOCK);
+
+        // 3. Basic protection (no state machine).
+        p.SENSOR_ERROR = p.INPUT_READY && PUMP_SensorError(&p);
+        p.LEVEL_MISMATCH = PUMP_LevelMismatch(&p);
+        p.LEVEL_TOO_LOW = !p.SENSOR[0] || (p.LEVEL_VALID && p.LEVEL_FEET < 2.0f);
+        p.LEVEL_TOO_HIGH = p.LEVEL_VALID && p.LEVEL_FEET >= PUMP_HIGH_LEVEL;
+        p.CRITICAL_LEVEL = p.LEVEL_VALID && p.LEVEL_FEET >= PUMP_CRITICAL_LEVEL;
+        p.INTERLOCK_ERROR = gate_fault || !PUMP_HardwareSafe();
+
+        // In AUTO, continuous level is required for intermediate OFF heights.
+        bool safe = PUMP_ENABLE_MOTORS && PUMP_Allowed(&p);
+
+        // 4. AUTO / MANUAL selection - this is the main control logic.
+        if (!safe || first || old_manual != p.MANUAL) {
+            memset(demand, 0, sizeof(demand));
+            memset(manual_armed, 0, sizeof(manual_armed));
+        } else if (p.MANUAL) {
+            PUMP_ManualControl(&p, demand, manual_armed);
+        } else {
+            PUMP_AutoControl(&p, demand);
+        }
+
+        // 5. Stop immediately when no longer requested.
+        bool next[3];
+        memcpy(next, p.MOTOR, sizeof(next));
+
+        for (int i = 2; i >= 0; i--) {
+            if (!demand[i] && next[i]) {
+                next[i] = false;
+                last_stop[i] = now;
+            }
+        }
+
+        // 6. Start one motor at a time, respecting restart intervals.
+        for (int i = 0; i < 3; i++) {
+            if (!demand[i] || next[i] || now - last_stop[i] < PUMP_MIN_OFF_MS ||
+                (last_start && now - last_start < PUMP_START_GAP_MS)) {
+                continue;
+            }
+
+            if (!p.MANUAL && ((i >= 1 && !next[0]) || (i == 2 && !next[1]))) {
+                continue;
+            }
+            next[i] = true;
+            last_start = now;
+            break;
+        }
+
+        // 7. Apply relay commands via existing TCA9555 functions.
+        bool any_on = next[0] || next[1] || next[2];
+        if (!any_on || !safe) {
+            PUMP_Disable();
+        }
+
+        if (!p.IO_ERROR) {
+            if (!PUMP_WriteOutputs(&p, next, first)) {
+                PUMP_IOError(&p);
+            } else if (any_on && (!PUMP_HardwareSafe() || !PUMP_GateKick())) {
+                // Lost independent gate permissive: latch fault and stop.
+                PUMP_Disable();
+                gate_fault = true;
+                p.INTERLOCK_ERROR = true;
+                bool off[3] = {false, false, false};
+                if (!PUMP_WriteOutputs(&p, off, false)) {
+                    PUMP_IOError(&p);
+                }
+            }
+        }
+
+        // 8. Publish monitoring data, and log only on a change.
+        xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+        PUMP_STATUS = p;
+        xSemaphoreGive(PUMP_LOCK);
+
+        const char *reason = first ? "BOOT" :requests != previous_requests ? "REMOTE_REQUEST" : PUMP_EventReason(&p, &previous);
+        if (reason) {
+            PUMP_EVENT_t event = {.status = p, .timestamp = time(NULL), .reason = reason};
+            snprintf(event.user, sizeof(event.user), "%s", user);
+            for (char *c = event.user; *c; c++) {
+                if (*c == ',' || *c == '\r' || *c == '\n' || *c == '"') {
+                    *c = '_';
+                }
+            }
+            if (event.user[0] == '=' || event.user[0] == '+' ||
+                event.user[0] == '-' || event.user[0] == '@') {
+                event.user[0] = '_';
+            }
+            if (xQueueSend(PUMP_LOG_QUEUE, &event, 0) != pdTRUE) {
+                PUMP_LogError();
+            }
+            ESP_LOGI(PUMP_TAG, "%s S:%d%d%d%d R:%d%d%d %s",p.MANUAL ? "MANUAL" : "AUTO", p.SENSOR[0], p.SENSOR[1], p.SENSOR[2], p.SENSOR[3],p.MOTOR[0], p.MOTOR[1], p.MOTOR[2], PUMP_ErrorText(&p));
+            previous = p;
+            previous_requests = requests;
+        }
+
+        first = false;
+        vTaskDelay(pdMS_TO_TICKS(PUMP_POLL_MS));
+    }
+}
+
+/* --------------------- 5. PUBLIC INTEGRATION FUNCTIONS ------------ */
+
+esp_err_t PUMP_SYSTEM_Start(bool (*safety_ok)(void), void (*gate_off)(void),bool (*gate_kick)(void), void (*lcd)(const char [4][21])){
+    
+    if (PUMP_STARTED) return ESP_ERR_INVALID_STATE;
+
+    PUMP_SafetyOK = safety_ok;
+    PUMP_GateOff = gate_off;
+    PUMP_GateKick = gate_kick;
+    PUMP_LCD_Write = lcd;
+    PUMP_Disable();
+
+    PUMP_LOCK =      xSemaphoreCreateMutex();
+    PUMP_SD_LOCK =   xSemaphoreCreateMutex();
+    PUMP_LOG_QUEUE = xQueueCreate(12, sizeof(PUMP_EVENT_t));
+
+    if (!PUMP_LOCK || !PUMP_SD_LOCK || !PUMP_LOG_QUEUE) {
+        if (PUMP_LOCK) vSemaphoreDelete(PUMP_LOCK);
+        if (PUMP_SD_LOCK) vSemaphoreDelete(PUMP_SD_LOCK);
+        if (PUMP_LOG_QUEUE) vQueueDelete(PUMP_LOG_QUEUE);
+        return ESP_ERR_NO_MEM;
+    }
+
+    TaskHandle_t logger = NULL;
+    if (xTaskCreate(PUMP_LogTask, "PUMP_LOG", 4096, NULL, 2, &logger) != pdPASS){
+        vQueueDelete(PUMP_LOG_QUEUE);
+        vSemaphoreDelete(PUMP_LOCK);
+        vSemaphoreDelete(PUMP_SD_LOCK);
+        return ESP_ERR_NO_MEM;
+    }
+
+    if (xTaskCreate(PUMP_ControlTask, "PUMP_CONTROL", 4096, NULL, 5, NULL) != pdPASS){
+        vTaskDelete(logger);
+        vQueueDelete(PUMP_LOG_QUEUE);
+        vSemaphoreDelete(PUMP_LOCK);
+        vSemaphoreDelete(PUMP_SD_LOCK);
+        return ESP_ERR_NO_MEM;
+    }
+    PUMP_STARTED = true;
+    return ESP_OK;
+}
+
+void PUMP_SYSTEM_LevelUpdate(float feet, bool valid) {
+    if (!PUMP_STARTED) return;
+    xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+    PUMP_LEVEL = feet;
+    PUMP_LEVEL_VALID = valid;
+    PUMP_LEVEL_TIME = PUMP_Now();
+    xSemaphoreGive(PUMP_LOCK);
+}
+
+void PUMP_SYSTEM_NetworkUpdate(bool ap, bool uplink) {
+    if (!PUMP_STARTED) return;
+    xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+    PUMP_AP = ap;
+    PUMP_UPLINK = uplink;
+    xSemaphoreGive(PUMP_LOCK);
+}
+
+/* May be used inside existing LIVE_DATA_CONVERT_JSON(). */
+cJSON *PUMP_SYSTEM_StatusJSON(void) {
+
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return NULL;
+
+    cJSON_AddStringToObject(root, "DEVICE_TYPE", "WATER_LEVEL");
+    if (!PUMP_STARTED) {
+        cJSON_AddStringToObject(root, "STATUS", "NOT_STARTED");
+        return root;
+    }
+
+    xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+    PUMP_STATUS_t p = PUMP_STATUS;
+    uint32_t log_errors = PUMP_LOG_ERRORS;
+    xSemaphoreGive(PUMP_LOCK);
+
+    cJSON_AddStringToObject(root, "MODE", p.MANUAL ? "MANUAL" : "AUTO");
+    cJSON_AddStringToObject(root, "PHYSICAL_MODE", p.PHYSICAL_MANUAL ? "MANUAL" : "AUTO");
+    cJSON_AddBoolToObject(root, "REMOTE_ACTIVE", p.REMOTE);
+    cJSON_AddBoolToObject(root, "SYSTEM_ENABLED", PUMP_ENABLE_MOTORS);
+    cJSON_AddBoolToObject(root, "INPUT_VALID", p.INPUT_READY && !p.IO_ERROR);
+    cJSON_AddBoolToObject(root, "OUTPUT_KNOWN", p.OUTPUT_KNOWN);
+    cJSON_AddBoolToObject(root, "LEVEL_VALID", p.LEVEL_VALID);
+    if (p.LEVEL_VALID) {
+        cJSON_AddNumberToObject(root, "LEVEL_FEET", p.LEVEL_FEET);
+    } else {
+        cJSON_AddNullToObject(root, "LEVEL_FEET");
+    }
+
+    cJSON_AddBoolToObject(root, "S1", p.SENSOR[0]);
+    cJSON_AddBoolToObject(root, "S2", p.SENSOR[1]);
+    cJSON_AddBoolToObject(root, "S3", p.SENSOR[2]);
+    cJSON_AddBoolToObject(root, "S4", p.SENSOR[3]);
+    cJSON_AddBoolToObject(root, "M1_SWITCH", p.SWITCH[0]);
+    cJSON_AddBoolToObject(root, "M2_SWITCH", p.SWITCH[1]);
+    cJSON_AddBoolToObject(root, "M3_SWITCH", p.SWITCH[2]);
+
+    const char *motor_keys[] = {"M1_RELAY", "M2_RELAY", "M3_RELAY"};
+    for (int i = 0; i < 3; i++) {
+        if (p.OUTPUT_KNOWN) {
+            cJSON_AddBoolToObject(root, motor_keys[i], p.MOTOR[i]);
+        } else {
+            cJSON_AddNullToObject(root, motor_keys[i]);
+        }
+    }
+
+    cJSON_AddBoolToObject(root, "ALARM", PUMP_Alarm(&p));
+    cJSON_AddStringToObject(root, "ERROR", PUMP_ErrorText(&p));
+    cJSON_AddBoolToObject(root, "IO_ERROR", p.IO_ERROR);
+    cJSON_AddBoolToObject(root, "SENSOR_ERROR", p.SENSOR_ERROR);
+    cJSON_AddBoolToObject(root, "LEVEL_MISMATCH", p.LEVEL_MISMATCH);
+    cJSON_AddBoolToObject(root, "LOW_LEVEL", p.LEVEL_TOO_LOW);
+    cJSON_AddBoolToObject(root, "HIGH_LEVEL", p.LEVEL_TOO_HIGH);
+    cJSON_AddBoolToObject(root, "CRITICAL_LEVEL", p.CRITICAL_LEVEL);
+    cJSON_AddBoolToObject(root, "INTERLOCK_ERROR", p.INTERLOCK_ERROR);
+    cJSON_AddNumberToObject(root, "LOG_ERRORS", log_errors);
+    cJSON_AddBoolToObject(root, "AP", p.AP);
+    cJSON_AddBoolToObject(root, "UPLINK", p.UPLINK);
+    return root;
+}
+
+/* --------------------- 6. HTTP HANDLERS ---------------------------- */
+
+static esp_err_t PUMP_STATUS_HANDLER(httpd_req_t *req) {
+    AUTH_CONTEXT_t ctx;
+    if (JWT_AUTHORIZE_PERMISSION(req, PERM_VIEW_DEVICE, &ctx) != ESP_OK) return ESP_OK;
+    AUTH_SET_RESPONSE_HEADERS(req);
+
+    cJSON *root = PUMP_SYSTEM_StatusJSON();
+    char *json = root ? cJSON_PrintUnformatted(root) : NULL;
+    cJSON_Delete(root);
+    if (!json) return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "JSON error");
+
+    httpd_resp_set_type(req, "application/json");
+    esp_err_t ret = httpd_resp_sendstr(req, json);
+    cJSON_free(json);
+    return ret;
+}
+
+/* POST /PUMP_MODE {"MODE":"AUTO"} or {"MODE":"MANUAL"}
+ * A remote request lasts 60 seconds; physical selector movement cancels it.
+ * Manual mode always uses local C6-C8 switches (no remote motor ON command).
+ */
+static esp_err_t PUMP_MODE_HANDLER(httpd_req_t *req) {
+    AUTH_CONTEXT_t ctx;
+    if (JWT_AUTHORIZE_PERMISSION(req, PERM_CONTROL_DEVICE, &ctx) != ESP_OK) return ESP_OK;
+    AUTH_SET_RESPONSE_HEADERS(req);
+
+    if (!PUMP_ENABLE_REMOTE_MODE || !PUMP_STARTED) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Remote mode disabled");
+
+    char buffer[96];
+    if (req->content_len == 0 || req->content_len >= sizeof(buffer)) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid body");
+
+    size_t received = 0;
+    while (received < req->content_len) {
+        int n = httpd_req_recv(req, buffer + received, req->content_len - received);
+        if (n <= 0) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Receive error");
+        received += n;
+    }
+    if (memchr(buffer, '\0', received)) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid body");
+    buffer[received] = 0;
+
+    cJSON *root = cJSON_ParseWithOpts(buffer, NULL, true);
+    cJSON *value = root ? cJSON_GetObjectItemCaseSensitive(root, "MODE") : NULL;
+    if (!cJSON_IsObject(root) || !value || value->next || root->child != value ||
+        !cJSON_IsString(value) ||
+        (strcmp(value->valuestring, "AUTO") && strcmp(value->valuestring, "MANUAL"))) {
+        cJSON_Delete(root);
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Use AUTO or MANUAL");
+    }
+
+    xSemaphoreTake(PUMP_LOCK, portMAX_DELAY);
+    bool accepted = PUMP_STATUS.INPUT_READY && !PUMP_STATUS.IO_ERROR;
+    if (accepted) {
+        REMOTE_ACTIVE = true;
+        REMOTE_MANUAL = strcmp(value->valuestring, "MANUAL") == 0;
+        REMOTE_UNTIL = PUMP_Now() + 60000;
+        REMOTE_REQUESTS++;
+        snprintf(REMOTE_USER, sizeof(REMOTE_USER), "%s", ctx.USER_ID);
+    }
+    xSemaphoreGive(PUMP_LOCK);
+    cJSON_Delete(root);
+
+    if (!accepted) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Input fault or not ready");
+
+    httpd_resp_set_type(req, "application/json");
+    return httpd_resp_sendstr(req, "{\"ACCEPTED\":true}");
+}
+
+/* GET /PUMP_LOG: recent complete CSV rows (up to 8 KiB). */
+static esp_err_t PUMP_LOG_HANDLER(httpd_req_t *req) {
+    AUTH_CONTEXT_t ctx;
+    if (JWT_AUTHORIZE_PERMISSION(req, PERM_VIEW_DEVICE, &ctx) != ESP_OK) return ESP_OK;
+    AUTH_SET_RESPONSE_HEADERS(req);
+
+    if (!PUMP_STARTED || !SD_CARD_INITALIZE_SUCCESS_FLAG) return httpd_resp_send_err(req, HTTPD_404_NOT_FOUND, "SD not ready");
+
+    char *data = malloc(8192);
+    if (!data) return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "No memory");
+
+    // Lock while reading SD, not while sending over the network.
+    size_t length = 0, start = 0;
+    bool ok = false;
+    xSemaphoreTake(PUMP_SD_LOCK, portMAX_DELAY);
+    FILE *f = fopen(PUMP_LOG_FILE, "r");
+    if (f) {
+        if (fseek(f, 0, SEEK_END) == 0) {
+            long size = ftell(f);
+            if (size >= 0 && fseek(f, size > 8192 ? size - 8192 : 0, SEEK_SET) == 0) {
+                length = fread(data, 1, 8192, f);
+                ok = !ferror(f);
+                if (size > 8192) {
+                    while (start < length && data[start++] != '\n') {}
+                }
+            }
+        }
+        fclose(f);
+    }
+    xSemaphoreGive(PUMP_SD_LOCK);
+
+    if (!ok) {
+        free(data);
+        return httpd_resp_send_err(req, HTTPD_404_NOT_FOUND, "No log");
+    }
+
+    httpd_resp_set_type(req, "text/csv");
+    esp_err_t ret = httpd_resp_send(req, data + start, length - start);
+    free(data);
+    return ret;
+}
+
+esp_err_t PUMP_HTTP_Register(httpd_handle_t server){
+
+    const httpd_uri_t uri[] = {
+        {.uri = "/PUMP_STATUS", .method = HTTP_GET, .handler = PUMP_STATUS_HANDLER},
+        {.uri = "/PUMP_MODE", .method = HTTP_POST, .handler = PUMP_MODE_HANDLER},
+        {.uri = "/PUMP_LOG", .method = HTTP_GET, .handler = PUMP_LOG_HANDLER},
+        {.uri = "/PUMP_LOG", .method = HTTP_OPTIONS, .handler = AUTH_CORS_PREFLIGHT_HANDLER},
+        {.uri = "/PUMP_STATUS", .method = HTTP_OPTIONS, .handler = AUTH_CORS_PREFLIGHT_HANDLER},
+        {.uri = "/PUMP_MODE", .method = HTTP_OPTIONS, .handler = AUTH_CORS_PREFLIGHT_HANDLER}
+    };
+
+    for (size_t i = 0; i < sizeof(uri) / sizeof(uri[0]); i++) {
+        esp_err_t ret = httpd_register_uri_handler(server, &uri[i]);
+        if (ret != ESP_OK) {
+            while (i > 0) {
+                i--;
+                httpd_unregister_uri_handler(server, uri[i].uri, uri[i].method);
+            }
+            return ret;
+        }
+    }
+    return ESP_OK;
+}

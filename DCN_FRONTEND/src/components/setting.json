@@ -1,0 +1,632 @@
+{
+    "PID_SETTING": {
+      "D_P_I": 1,
+      "GROUP_1": {
+        "G_N": "GROUP_1",
+        "400001(0000)": {
+          "C_V": "0",
+          "C_V_P": 0,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 0,
+          "MAX": "999",
+          "MIN": "0",
+          "P_N": "SV SET VALUE",
+          "U": "°C",
+          "V_T": "FLOAT"
+        },
+        "400004(0003)": {
+          "C_V": "0",
+          "C_V_P": 3,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 1,
+          "OP": [
+            { "key": "0", "value": "AUTO" },
+            { "key": "1", "value": "MANUAL" }
+          ],
+          "OP_C": 2,
+          "P_N": "AUTO_MANUAL_CONTROL",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400051(0032)": {
+          "C_V": "0",
+          "C_V_P": 4,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 2,
+          "OP": [
+            { "key": "0", "value": "STOP" },
+            { "key": "1", "value": "RUN" }
+          ],
+          "OP_C": 2,
+          "P_N": "CONTROL_RUN_STOP",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400053(0034)": {
+          "C_V": "0",
+          "C_V_P": 6,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 3,
+          "MAX": "500",
+          "MIN": "0",
+          "P_N": "HEATING_CURRENT_MONITORING",
+          "U": "A",
+          "V_T": "FLOAT"
+        },
+        "400054(0035)": {
+          "C_V": "0",
+          "C_V_P": 7,
+          "D_V": 1550,
+          "I_T": "INPUT_FIELD",
+          "M_P": 4,
+          "MAX": "9999",
+          "MIN": "0",
+          "P_N": "ALARM_1_LOW_LIMIT",
+          "U": "°C",
+          "V_T": "FLOAT"
+        },
+        "400055(0036)": {
+          "C_V": "0",
+          "C_V_P": 8,
+          "D_V": 1550,
+          "I_T": "INPUT_FIELD",
+          "M_P": 5,
+          "MAX": "9999",
+          "MIN": "0",
+          "P_N": "ALARM_1_HIGH_LIMIT",
+          "U": "°C",
+          "V_T": "FLOAT"
+        }
+      },
+      "GROUP_2": {
+        "G_N": "GROUP_2",
+        "400102(0065)": {
+          "C_V": "0",
+          "C_V_P": 18,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 7,
+          "MAX": "9999",
+          "MIN": "1",
+          "P_N": "HEATING PROPORTIONAL BAND",
+          "U": "°C/°F/%",
+          "V_T": "FLOAT"
+        },
+        "400104(0067)": {
+          "C_V": "0",
+          "C_V_P": 20,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 8,
+          "MAX": "9999",
+          "MIN": "0",
+          "P_N": "HEATING INTEGRAL TIME",
+          "U": "SEC.",
+          "V_T": "FLOAT"
+        },
+        "400106(0069)": {
+          "C_V": "0",
+          "C_V_P": 22,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 9,
+          "MAX": "9999",
+          "MIN": "0",
+          "P_N": "HEATING DERIVATIVE TIME",
+          "U": "SEC.",
+          "V_T": "FLOAT"
+        },
+        "400110(006D)": {
+          "C_V": "0",
+          "C_V_P": 26,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 10,
+          "MAX": "1000",
+          "MIN": "1",
+          "P_N": "HEATING HYSTERESIS",
+          "U": "DIGIT",
+          "V_T": "FLOAT"
+        },
+        "400111(006E)": {
+          "C_V": "0",
+          "C_V_P": 27,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 11,
+          "MAX": "1000",
+          "MIN": "0",
+          "P_N": "HEATING OFF OFFSET",
+          "U": "DIGIT",
+          "V_T": "FLOAT"
+        },
+        "400116(0073)": {
+          "C_V": "0",
+          "C_V_P": 32,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 12,
+          "MAX": "1350",
+          "MIN": "-200",
+          "P_N": "RAMP UP CHANGE RATE",
+          "U": "DIGIT",
+          "V_T": "FLOAT"
+        },
+        "400117(0074)": {
+          "C_V": "0",
+          "C_V_P": 33,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 13,
+          "MAX": "1350",
+          "MIN": "-200",
+          "P_N": "RAMP DOWN CHANGE RATE",
+          "U": "DIGIT",
+          "V_T": "FLOAT"
+        },
+        "400118(0075)": {
+          "C_V": "0",
+          "C_V_P": 34,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 14,
+          "OP": [
+            { "key": "0", "value": "HOUR" },
+            { "key": "1", "value": "MINUTE" },
+            { "key": "2", "value": "SECOND" }
+          ],
+          "OP_C": 3,
+          "P_N": "RAMP TIME UINT",
+          "U": "TIME",
+          "V_T": "TEXT"
+        },
+        "400165(00A4)": {
+          "C_V": "0",
+          "C_V_P": 49,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 25,
+          "OP": [
+            { "key": "0", "value": "OFF" },
+            { "key": "1", "value": "ON" }
+          ],
+          "OP_C": 2,
+          "P_N": "AUTO_TUNNING_MODE",
+          "U": "-",
+          "V_T": "TEXT"
+        }
+      },
+      "GROUP_3": {
+        "G_N": "GROUP_3",
+        "400152(0097)": {
+          "C_V": "0",
+          "C_V_P": 36,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 15,
+          "OP": [
+            { "key": "0", "value": "°C" },
+            { "key": "1", "value": "°F" }
+          ],
+          "OP_C": 2,
+          "P_N": "SENSOR TEMPERATURE UNIT",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400158(009D)": {
+          "C_V": "0",
+          "C_V_P": 42,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 16,
+          "OP": [
+            { "key": "0", "value": "PV/SV" },
+            { "key": "1", "value": "PV/MV" },
+            { "key": "2", "value": "SV/MV" }
+          ],
+          "OP_C": 3,
+          "P_N": "DISPLAY UNIT",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400159(009E)": {
+          "C_V": "0",
+          "C_V_P": 43,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 17,
+          "MAX": "9999.0",
+          "MIN": "-999.0",
+          "P_N": "INPUT CORRECTION",
+          "U": "DIGIT",
+          "V_T": "INTEGER"
+        },
+        "400160(009F)": {
+          "C_V": "0",
+          "C_V_P": 44,
+          "D_V": 1,
+          "I_T": "INPUT_FIELD",
+          "M_P": 18,
+          "MAX": "1200.0",
+          "MIN": "1.0",
+          "P_N": "INPUT DIGITAL FILTER",
+          "U": "SEC.",
+          "V_T": "INTEGER"
+        },
+        "400161(00A0)": {
+          "C_V": "0",
+          "C_V_P": 45,
+          "D_V": 200,
+          "I_T": "INPUT_FIELD",
+          "M_P": 19,
+          "MAX": "1350",
+          "MIN": "-200",
+          "P_N": "SV LOW LIMIT SET VALUE",
+          "U": "°C/°F/%",
+          "V_T": "FLOAT"
+        },
+        "400162(00A1)": {
+          "C_V": "0",
+          "C_V_P": 46,
+          "D_V": 1350,
+          "I_T": "INPUT_FIELD",
+          "M_P": 20,
+          "MAX": "1350",
+          "MIN": "-200",
+          "P_N": "SV HIGH LIMIT SET VALUE",
+          "U": "°C/°F/%",
+          "V_T": "FLOAT"
+        },
+        "400163(00A2)": {
+          "C_V": "0",
+          "C_V_P": 47,
+          "D_V": 2,
+          "I_T": "OPTION",
+          "M_P": 21,
+          "OP": [
+            { "key": "0", "value": "PID" },
+            { "key": "1", "value": "ON/OFF" },
+            { "key": "2", "value": "FUZZY" }
+          ],
+          "OP_C": 3,
+          "P_N": "CONTROL_OPERATION_MODE",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400164(00A3)": {
+          "C_V": "0",
+          "C_V_P": 48,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 22,
+          "OP": [
+            { "key": "0", "value": "HEATING" },
+            { "key": "1", "value": "COOLING" },
+            { "key": "2", "value": "HEATING/COOLING" },
+            { "key": "3", "value": "POSITION" }
+          ],
+          "OP_C": 4,
+          "P_N": "CONTROL_TYPE",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400171(00AA)": {
+          "C_V": "0",
+          "C_V_P": 55,
+          "D_V": 200,
+          "I_T": "INPUT_FIELD",
+          "M_P": 23,
+          "MAX": "1200",
+          "MIN": "1",
+          "P_N": "HEATING_CONTOL_TIME",
+          "U": "SEC",
+          "V_T": "FLOAT"
+        },
+        "400172(00AB)": {
+          "C_V": "0",
+          "C_V_P": 56,
+          "D_V": 200,
+          "I_T": "INPUT_FIELD",
+          "M_P": 24,
+          "MAX": "1200",
+          "MIN": "1",
+          "P_N": "COOLING_CONTOL_TIME",
+          "U": "SEC",
+          "V_T": "FLOAT"
+        }
+      },
+      "GROUP_4": {
+        "G_N": "GROUP_4",
+        "400201(00C8)": {
+          "C_V": "0",
+          "C_V_P": 57,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 26,
+          "OP": [
+            { "key": "0", "value": "DISABLE" },
+            { "key": "1", "value": "HIGH LIMIT" },
+            { "key": "2", "value": "LOW LIMIT" },
+            { "key": "3", "value": "HIGH/LOW LIMIT" },
+            { "key": "4", "value": "WITHIN RANGE" },
+            { "key": "5", "value": "OUTSIDE RANGE" }
+          ],
+          "OP_C": 6,
+          "P_N": "ALARM_1_OPERATION",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400202(00C9)": {
+          "C_V": "0",
+          "C_V_P": 58,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 27,
+          "OP": [
+            { "key": "0", "value": "STANDARD" },
+            { "key": "1", "value": "LATCH" },
+            { "key": "2", "value": "STANDBY" },
+            { "key": "3", "value": "STANDBY+LATCH" },
+            { "key": "4", "value": "PEAK" },
+            { "key": "5", "value": "PEAK+LATCH" }
+          ],
+          "OP_C": 6,
+          "P_N": "ALARM_1_OPTION",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400203(00CA)": {
+          "C_V": "0",
+          "C_V_P": 59,
+          "D_V": 1,
+          "I_T": "INPUT_FIELD",
+          "M_P": 28,
+          "MAX": "100",
+          "MIN": "0",
+          "P_N": "ALARM_1_HYSTERESIS",
+          "U": "-",
+          "V_T": "FLOAT"
+        },
+        "400204(00CB)": {
+          "C_V": "0",
+          "C_V_P": 60,
+          "D_V": 1,
+          "I_T": "OPTION",
+          "M_P": 29,
+          "OP": [
+            { "key": "0", "value": "NORMAL OPEN" },
+            { "key": "1", "value": "NORMAL CLOSE" }
+          ],
+          "OP_C": 2,
+          "P_N": "ALARM_1_CONTACT_TYPE",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400205(00CC)": {
+          "C_V": "0",
+          "C_V_P": 61,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 30,
+          "MAX": "3600.0",
+          "MIN": "0.0",
+          "P_N": "ALARM_1_ON_DELAY_TIME",
+          "U": "SEC",
+          "V_T": "INTEGER"
+        },
+        "400206(00CD)": {
+          "C_V": "0",
+          "C_V_P": 62,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 31,
+          "MAX": "3600.0",
+          "MIN": "0.0",
+          "P_N": "ALARM_1_OFF_DELAY_TIME",
+          "U": "SEC",
+          "V_T": "INTEGER"
+        }
+      },
+      "GROUP_5": {
+        "G_N": "GROUP_5",
+        "400252(00FB)": {
+          "C_V": "0",
+          "C_V_P": 90,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 32,
+          "OP": [
+            { "key": "0", "value": "STOP" },
+            { "key": "1", "value": "ALARM DEACTIVATE" },
+            { "key": "2", "value": "AUTO TUNING RUN/STOP" },
+            { "key": "3", "value": "OFF" }
+          ],
+          "OP_C": 4,
+          "P_N": "DIGITAL INPUT KEY",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400253(00FC)": {
+          "C_V": "0",
+          "C_V_P": 91,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 33,
+          "OP": [
+            { "key": "0", "value": "NONE" },
+            { "key": "1", "value": "RUN/STOP" },
+            { "key": "2", "value": "AUTO/MANUAL" },
+            { "key": "3", "value": "ALARM RESET" },
+            { "key": "4", "value": "AUTO TUNING" }
+          ],
+          "OP_C": 5,
+          "P_N": "DL-1 INPUT TERMINAL FUNCTION",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400258(0101)": {
+          "C_V": "0",
+          "C_V_P": 96,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 34,
+          "MAX": "100",
+          "MIN": "0",
+          "P_N": "CONTROL STOP,MV",
+          "U": "%",
+          "V_T": "FLOAT"
+        },
+        "400259(0102)": {
+          "C_V": "0",
+          "C_V_P": 97,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 35,
+          "OP": [
+            { "key": "0", "value": "ENABLE" },
+            { "key": "1", "value": "DISABLE" }
+          ],
+          "OP_C": 2,
+          "P_N": "CONTROL_ST0P_ALARM_OUTPUT",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400260(0103)": {
+          "C_V": "0",
+          "C_V_P": 98,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 36,
+          "OP": [
+            { "key": "0", "value": "STANDARD" },
+            { "key": "1", "value": "ENGINEER" }
+          ],
+          "OP_C": 2,
+          "P_N": "USER_LEVEL",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400261(0104)": {
+          "C_V": "0",
+          "C_V_P": 99,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 37,
+          "OP": [
+            { "key": "0", "value": "NO" },
+            { "key": "1", "value": "YES" }
+          ],
+          "OP_C": 2,
+          "P_N": "PARAMETER INITIALIZATION",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400262(0105)": {
+          "C_V": "0",
+          "C_V_P": 100,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 38,
+          "OP": [
+            { "key": "0", "value": "UNLOCK" },
+            { "key": "1", "value": "LOCK" }
+          ],
+          "OP_C": 2,
+          "P_N": "SV_SETTING_LOCK",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400263(0106)": {
+          "C_V": "0",
+          "C_V_P": 101,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 39,
+          "OP": [
+            { "key": "0", "value": "UNLOCK" },
+            { "key": "1", "value": "LOCK" }
+          ],
+          "OP_C": 2,
+          "P_N": "PARAM_1_GROUP_LOCK",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400264(0107)": {
+          "C_V": "0",
+          "C_V_P": 102,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 40,
+          "OP": [
+            { "key": "0", "value": "UNLOCK" },
+            { "key": "1", "value": "LOCK" }
+          ],
+          "OP_C": 2,
+          "P_N": "PARAM_2_GROUP_LOCK",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400265(0108)": {
+          "C_V": "0",
+          "C_V_P": 103,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 41,
+          "OP": [
+            { "key": "0", "value": "UNLOCK" },
+            { "key": "1", "value": "LOCK" }
+          ],
+          "OP_C": 2,
+          "P_N": "PARAM_3_GROUP_LOCK",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400266(0109)": {
+          "C_V": "0",
+          "C_V_P": 104,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 42,
+          "OP": [
+            { "key": "0", "value": "UNLOCK" },
+            { "key": "1", "value": "LOCK" }
+          ],
+          "OP_C": 2,
+          "P_N": "PARAM_4_GROUP_LOCK",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400267(010A)": {
+          "C_V": "0",
+          "C_V_P": 105,
+          "D_V": 0,
+          "I_T": "OPTION",
+          "M_P": 43,
+          "OP": [
+            { "key": "0", "value": "UNLOCK" },
+            { "key": "1", "value": "LOCK" }
+          ],
+          "OP_C": 2,
+          "P_N": "PARAM_5_GROUP_LOCK",
+          "U": "-",
+          "V_T": "TEXT"
+        },
+        "400268(010B)": {
+          "C_V": "0",
+          "C_V_P": 106,
+          "D_V": 0,
+          "I_T": "INPUT_FIELD",
+          "M_P": 44,
+          "MAX": "9999.0",
+          "MIN": "0.0",
+          "P_N": "PASSWORD SETTING",
+          "U": "-",
+          "V_T": "INTEGER"
+        }
+      }
+    }
+  }

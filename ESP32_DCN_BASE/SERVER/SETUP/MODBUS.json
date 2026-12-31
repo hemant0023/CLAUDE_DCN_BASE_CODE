@@ -1,0 +1,49 @@
+{
+  "ID": "MODBUS",
+  "LABEL": "Modbus RTU / ASCII",
+  "NOTE": "Any Modbus device. Enter its registers, to read and to write",
+  "STEPS": [
+    {
+      "ID": "PROTOCOL",
+      "LABEL": "Protocol",
+      "OPTIONS": [
+        {
+          "ID": "RTU",
+          "LABEL": "Modbus RTU",
+          "NOTE": "The usual one on RS485",
+          "SET": {"PROTOCOL": "MODBUS_RTU"},
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "VALUE_1", "LABEL": "Value 1", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+              {"NAME": "VALUE_2", "LABEL": "Value 2", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+            ]
+          }
+        },
+        {
+          "ID": "ASCII",
+          "LABEL": "Modbus ASCII",
+          "NOTE": "Older devices. Often 7 data bits, even parity",
+          "SET": {"PROTOCOL": "MODBUS_ASCII"},
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "VALUE_1", "LABEL": "Value 1", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+              {"NAME": "VALUE_2", "LABEL": "Value 2", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+            ]
+          }
+        },
+        {
+          "ID": "TCP",
+          "LABEL": "Modbus TCP",
+          "NOTE": "Over the network, with an IP address",
+          "SET": {"PORT": "TCP"},
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "VALUE_1", "LABEL": "Value 1", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+              {"NAME": "VALUE_2", "LABEL": "Value 2", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

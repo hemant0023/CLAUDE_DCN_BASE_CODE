@@ -1,0 +1,166 @@
+{
+  "ID": "PID_CONTROLLER",
+  "LABEL": "PID controller",
+  "NOTE": "Set value, actual value, output, profiles",
+  "STEPS": [
+    {
+      "ID": "MAKE",
+      "LABEL": "Make",
+      "OPTIONS": [
+        {
+          "ID": "SELEC",
+          "LABEL": "Selec",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "PID500", "LABEL": "PID500", "TEMPLATE": "PID500"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "PV", "LABEL": "Actual value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+                      {"NAME": "SV", "LABEL": "Set value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1, "WRITE": true}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "AUTONICS",
+          "LABEL": "Autonics",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "TK4", "LABEL": "TK4S, TK4M, TK4H, TK4L", "NOTE": "Only the types with RS485", "TEMPLATE": "AUTONICS-TK"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "PV", "LABEL": "Actual value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+                      {"NAME": "SV", "LABEL": "Set value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1, "WRITE": true}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "NIPPON",
+          "LABEL": "Nippon",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "NC2438", "LABEL": "NC2438", "TEMPLATE": "NIPPON-NC"},
+                {"ID": "NC2538", "LABEL": "NC2538", "TEMPLATE": "NIPPON-NC"},
+                {"ID": "NC2638", "LABEL": "NC2638", "TEMPLATE": "NIPPON-NC"},
+                {"ID": "NC2738", "LABEL": "NC2738", "TEMPLATE": "NIPPON-NC"},
+                {"ID": "NC2838", "LABEL": "NC2838", "TEMPLATE": "NIPPON-NC"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "PV", "LABEL": "Actual value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+                      {"NAME": "SV", "LABEL": "Set value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1, "WRITE": true}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "OMRON",
+          "LABEL": "Omron",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "E5CC", "LABEL": "E5CC, E5EC, E5AC", "NOTE": "Only the types with RS485", "TEMPLATE": "OMRON-E5CC"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "PV", "LABEL": "Actual value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+                      {"NAME": "SV", "LABEL": "Set value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1, "WRITE": true}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "DELTA",
+          "LABEL": "Delta",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "DTB", "LABEL": "DTB", "TEMPLATE": "DTB"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "PV", "LABEL": "Actual value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+                      {"NAME": "SV", "LABEL": "Set value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1, "WRITE": true}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "TAIE",
+          "LABEL": "TAIE",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "FY", "LABEL": "FY400, 600, 700, 800, 900", "TEMPLATE": "TAIE-FY"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "PV", "LABEL": "Actual value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+                      {"NAME": "SV", "LABEL": "Set value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1, "WRITE": true}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "OTHER",
+          "LABEL": "Other make",
+          "NOTE": "Enter the registers from the manual of the device",
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "PV", "LABEL": "Actual value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+              {"NAME": "SV", "LABEL": "Set value", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1, "WRITE": true}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

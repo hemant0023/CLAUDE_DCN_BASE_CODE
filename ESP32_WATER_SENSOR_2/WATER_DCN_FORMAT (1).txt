@@ -1,0 +1,1325 @@
+API : https://192.168.0.106/LOGIN
+
+{
+    "USER_ID" :"",
+    "USER_PASSWORD":""
+}
+
+{
+    "authenticated": true,
+    "token_type": "Bearer",
+    "access_token": "",
+    "expires_in": 43200,
+    "refresh_token": "",
+    "refresh_expires_in": 86400,
+    "USER_ID": "ADMIN",
+    "USER_NAME": "ADMIN",
+    "ROLE": "MASTER_ADMIN"
+}
+
+
+
+===============================================================================================================
+
+
+API : https://192.168.0.106/DASHBOARD_INVENTORY_INFORMATION 
+METHOD : GET
+
+{
+    "DCN_LOGGER_DATA": {
+        "DCN_SERIAL_NUMBER": "261214-21001011",
+        "DCN_MAC_ADDRESS": "7C:0C:5F:57:24:B4",
+        "DCN_IP_ADDRESS": "192.168.0.106",
+        "DCN_TIME": "2026-12-17 16:20:48",
+        "DCN_NAME": "DCN-261130-21000606",
+        "DCN_UPTIME": "0D-00:02:43",
+        "WIFI_CONNECTED_RSSI_EVA_STR": "Excellent",
+        "ZONE_NAME": "IOT_LAB",
+        "SYSTEM_STATUS": "ONLINE",
+        "WIFI_STRENGTH": "-12 dbi:(100%)",
+        "SOFTWARE_VERSION": "V11.1",
+        "HARDWARE_VERSION": "V11.1",
+        "TOTAL_USERS_CREATED": 4,
+        "TOTAL_SAMPLE_CREATED": 6,
+        "AVAILABLE_SAMPLE": 58,
+        "SAMPLE_PROCESS": 0,
+        "ELECTROCHEMISTRY_TEST": 0,
+        "PHOTOMETER_TEST": 0,
+        "TOTAL_INVENTORY": 200,
+        "AVAILABLE_INVENTORY": 142,
+        "ELECTROCHEMISTRY_INVENTORY": "",
+        "PHOTOMETER_INVENTORY": "",
+        "DCN_SYSTEM_STATUS": "ONLINE",
+        "SERVER_LAST_SYNC": "--:--:--",
+        "SERVER_STATUS": "OFFLINE",
+        "SERVER_LATENCY": 0
+    }
+}
+
+
+===============================================================================================================
+
+API : https://192.168.0.106/SAMPLE_CONFIGURATION?page=1
+METHOD : GET / POST
+
+
+{
+    "SAMPLE_CONFIGURATION": {
+        "SAMPLE_TOTAL_COUNT": 6,
+        "SAMPLE_AVAILABLE_COUNT": 5,
+        "SAMPLES": {
+            "S_1": {
+                "SAMPLE_ID": "ABC",
+                "SAMPLE_DATE_TIME": "2026-12-17 12:31:57",
+                "USER_ID": "ADMIN",
+                "END_DATE_TIME": "2026-12-17 22:31:57",
+                "SAMPLE_LONGITUDE": "73.129919",
+                "SAMPLE_LATITUDE": "22.289884",
+                "SAMPLE_ADDRESS": "Bhayli Vadodara Rural Gujarat",
+                "SAMPLE_VILLAGE": "Bhayli",
+                "SAMPLE_TALUKA": "Vadodara Rural",
+                "SAMPLE_DISTRICT": "Vadodara            ",
+                "CUSTOMER_NAME": "FSAFD",
+                "CUSTOMER_ADDRESS": "SAFDSAFSAF",
+                "SAMPLE_SOURCE": "FDSAFD",
+                "MAIN_SOURCE": "ASFD",
+                "MODE_OF_SAMPLE": "DASF",
+                "SAMPLE_HABITATION": "FDASFD",
+                "SAMPLE_TYPE": "ASFDAS",
+                "DATE_OF_ISSUE": "2026-12-03",
+                "SUBMITTED_DATE": "2026-12-11",
+                "SUBMITTED_BY": "SADFSAFFAS",
+                "TEST_REPORT_NO": "FDAFDAS",
+                "CUSTOMER_REF_NO": "ASF",
+                "SAMPLE_DATE_OF_ISSUE": "2026-12-03",
+                "SAMPLE_SUBMITTED_DATE": "2026-12-11",
+                "SAMPLE_SYNC_STATUS": "PENDING",
+                "LAST_SYNC": "NEVER",
+                "DATA_VERSION": 2
+            }
+        }
+    }
+}
+
+
+===============================================================================================================
+
+API :  https://192.168.0.106/SAMPLE_MANAGER_CONFIGURATION?ID=ABC&MODULE=1
+METHOD : GET
+
+===============================================================================================================
+
+API : https://192.168.0.106/LIVE_DATA?ID=ABC&MODULE=1
+
+METHOD : GET
+
+
+{
+    "DCN_NAME": "DCN-261130-21000606",
+    "DCN_SERIAL_NO": "261214-21001011",
+    "DCN_MAC": "7C:0C:5F:57:24:B4",
+    "DCN_UPTIME": "0D-00:04:46",
+    "ZONE_NAME": "IOT_LAB",
+    "SYSTEM_STATUS": "ONLINE",
+    "DCN_TIME": "2026-12-17 16:22:51",
+    "WIFI_CONNECTED_RSSI_EVA_STR": "Excellent",
+    "WIFI_STRENGTH": "-15 dbi:(100%)",
+    "SELECTED_SAMPLE_ID": "ABC",
+    "DEVICE": "SENSO_DIRECT_150",
+    "PROCESS_MODE": "1",
+    "1": {
+        "LIVE_DATA": {
+            "ACTIVE_TEST": "N/A",
+            "UPPER_DIS": "0.00 (N/A)",
+            "LOWER_DIS": "0.00 (N/A)",
+            "DEVICE_STATUS": "DISCONNECTED",
+            "DEVICE_LAST_SYNC": "00:00:00"
+        },
+        "LIST_COUNT": 3,
+        "LISTS": {
+            "L_1": {
+                "PARM_NAME": "PH at 25°C",
+                "PARM_VALUE": "0.00",
+                "PARM_UNIT": " ",
+                "TEMP_VALUE": "",
+                "CREATE_DATE_TIME": "00:00:00",
+                "STATUS": "NOT_SAVED"
+            },
+            "L_2": {
+                "PARM_NAME": "TOTAL DISSOLVED SOLIDS  ",
+                "PARM_VALUE": "0.00",
+                "PARM_UNIT": "mg/l",
+                "TEMP_VALUE": "",
+                "CREATE_DATE_TIME": "00:00:00",
+                "STATUS": "NOT_SAVED"
+            },
+            "L_3": {
+                "PARM_NAME": "CONDUCTIVITY at 25°C",
+                "PARM_VALUE": "0.00",
+                "PARM_UNIT": "μS/cm",
+                "TEMP_VALUE": "",
+                "CREATE_DATE_TIME": "00:00:00",
+                "STATUS": "NOT_SAVED"
+            }
+        }
+    }
+}
+
+
+
+
+// FOR OTHER_PARAM 
+
+API :  https://192.168.0.106/SAVE_UPDATE?ID=ABC&MODULE=3&ODOUR=asbc.abcabcabca&TASTE=abscabcabcab.ab
+
+METHOD : GET
+
+
+===============================================================================================================
+
+// UI LOCATION FATCH
+
+API : https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=22.289904&lon=73.129854&zoom=18&addressdetails=1&namedetails=1&accept-language=en
+
+METHOD : GET
+
+{
+    "place_id": 246587232,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "way",
+    "osm_id": 743167226,
+    "lat": "22.2897079",
+    "lon": "73.1299533",
+    "category": "highway",
+    "type": "secondary",
+    "place_rank": 26,
+    "importance": 0.05339394140535588,
+    "addresstype": "secondary",
+    "name": "Vasna - Bhayli Main Road",
+    "display_name": "Vasna - Bhayli Main Road, Bhayli, Vadodara, Vadodara Rural Taluka, Vadodara, Gujarat, 390001, India",
+    "address": {
+        "road": "Vasna - Bhayli Main Road",
+        "suburb": "Bhayli",
+        "city": "Vadodara",
+        "county": "Vadodara Rural Taluka",
+        "state_district": "Vadodara",
+        "state": "Gujarat",
+        "ISO3166-2-lvl4": "IN-GJ",
+        "postcode": "390001",
+        "country": "India",
+        "country_code": "in"
+    },
+    "namedetails": {
+        "name": "Vasna - Bhayli Main Road"
+    },
+    "boundingbox": [
+        "22.2827929",
+        "22.2905559",
+        "73.1260983",
+        "73.1319315"
+    ]
+}
+
+
+===============================================================================================================
+
+//UI LOCATION UPDATE TO DEVICE.
+
+API : https://192.168.0.106/SAMPLE_LOCATION?ID=ABC&MODULE=1&LATITUDE=22.289904&LONGITUDE=73.129854&ADDRESS=Bhayli,+Vadodara+Rural,+Vadodara&CITY=Bhayli&STATE=Gujarat
+
+METHOD : GET
+
+===============================================================================================================
+
+
+API :  https://192.168.0.106/REPORT_FILE_NAME_GET?REFRESH=TRUE&PATH=DCN_FOLDER&PATH_TYPE=DCN_FOLDER&page=1
+
+METHOD : GET
+{
+    "SD_CARD_INFO": {
+        "TOTAL_SIZE": "7.39 GB",
+        "USED_SIZE": "256.00 KB",
+        "AVAILABLE_SIZE": "7.39 GB",
+        "SD_CARD_STATUS": "DETECTED"
+    },
+    "FOLDER_INFO": {
+        "FOLDER_TYPE": "SUB_FOLDER",
+        "TOTAL_FILE_COUNT": 1,
+        "START_INDEX": 0,
+        "RECORDS_REQUESTED": 5,
+        "RECORDS_RETURNED": 1,
+        "HAS_NEXT_PAGE": false,
+        "TOTAL_PAGES": 1
+    },
+    "SD_CARD_FOLDER_RECORD": {
+        "FOLDER_COUNT": 1,
+        "FOLDER_DATA_1": [
+            "SAMPLES",
+            "/sdcard/261214-21001011/DEFAULT_FOLDER/SAMPLES",
+            "SUB_FILE",
+            "2026-12-14 19:41:45",
+            "2026-12-14-19:42:02",
+            "N/A",
+            "LOVIBOND",
+            "OTHER_PARAMETER    ",
+            "N/A",
+            "N/A",
+            "FOLDER"
+        ]
+    }
+}
+
+===============================================================================================================
+
+API :  https://192.168.0.106/REPORT_FILE_NAME_GET?REFRESH=TRUE&PATH=/sdcard/261214-21001011/DEFAULT_FOLDER/SAMPLES&PATH_TYPE=SUB_FILE&page=1
+
+
+{
+    "SD_CARD_INFO": {
+        "TOTAL_SIZE": "7.39 GB",
+        "USED_SIZE": "256.00 KB",
+        "AVAILABLE_SIZE": "7.39 GB",
+        "SD_CARD_STATUS": "DETECTED"
+    },
+    "FOLDER_INFO": {
+        "FOLDER_TYPE": "SUB_FILE",
+        "TOTAL_FILE_COUNT": 3,
+        "START_INDEX": 0,
+        "RECORDS_REQUESTED": 5,
+        "RECORDS_RETURNED": 3,
+        "HAS_NEXT_PAGE": false,
+        "TOTAL_PAGES": 1
+    },
+    "SD_CARD_FOLDER_RECORD": {
+        "FOLDER_COUNT": 3,
+        "FOLDER_DATA_1": [
+            "ABC.csv",
+            "/sdcard/261214-21001011/DEFAULT_FOLDER/SAMPLES/ABC.csv",
+            "SUB_FILE",
+            "2026-12-16 13:33:10",
+            "2026-12-17-16:29:38",
+            "N/A",
+            "N/A",
+            "N/A",
+            "6",
+            "6.00 KB",
+            "FILE"
+        ],
+        "FOLDER_DATA_2": [
+            "TEST - 01.csv",
+            "/sdcard/261214-21001011/DEFAULT_FOLDER/SAMPLES/TEST - 01.csv",
+            "SUB_FILE",
+            "2026-12-16 14:29:20",
+            "2026-12-16-14:34:36",
+            "N/A",
+            "N/A",
+            "N/A",
+            "2",
+            "4.00 KB",
+            "FILE"
+        ],
+        "FOLDER_DATA_3": [
+            "ABC -01.csv",
+            "/sdcard/261214-21001011/DEFAULT_FOLDER/SAMPLES/ABC -01.csv",
+            "SUB_FILE",
+            "2026-12-16 13:35:12",
+            "2026-12-16-13:35:22",
+            "N/A",
+            "N/A",
+            "N/A",
+            "2",
+            "4.00 KB",
+            "FILE"
+        ]
+    }
+}
+
+
+===============================================================================================================
+
+API : https://192.168.0.106/REPORT_DOWNLOAD?ID=ABC
+
+METHOD : GET / DELETE
+
+
+{
+    "SD_DOWNLOAD_RECORD": {
+        "DCN_MAC": "08:3A:8D:0D:2E:AC",
+        "DCN_SR_NO": "260902-21000101",
+        "DCN_NAME": "DCN-260902-21000101",
+        "COMPANY_MAKE": "SENSODIRECT_150/MD610"
+    },
+    "META_TOP_DETAILS": {
+        "R_H_LOGO_URL": "",
+        "L_H_LOGO_URL": "",
+        "R_H_1": "QF NO.CL/7.8/F-01",
+        "R_H_2": "TC-117",
+        "M_H_1": "Gujarat Water Supply & Sewerage Board",
+        "M_H_2": "Central Laboratory",
+        "M_H_3": "State Referral Institute",
+        "M_H_4": "Gujarat Jalseva Training Institute",
+        "M_H_5": "Sector-15, 'G' - Road, Gandhinagar - 382016"
+    },
+    "META_BOTTOM_DETAILS": {
+        "CHECKED_BY_NAME": "Prins Patel",
+        "CHECKED_BY_DES": "(Analyst)",
+        "ISSUED_BY_NAME": "Nisha Bhojak",
+        "ISSUED_BY_DES": "(Quality Manager)",
+        "M_F_1": "Sector-15, 'G'-Road, Gandhinagar-382016",
+        "L_F_1": "O.W.No CL/GJTI/263/of 2026, Dt. 22/May/2026",
+        "M_F_1": "Sector-15, 'G'-Road, Gandhinagar-382016",
+        "M_F_2": "Phone No.:- (079) 23246694, Fax No.:- (079) 23223243, E-mail: cl.gjti.20@gmail.com"
+    },
+    "META_DETAILS": {
+        "CUSTOMER NAME": "FSAFD",
+        "CUSTOMER REFERENCE NO": "ASF",
+        "CUSTOMER ADDRESS ": "SAFDSAFSAF",
+        "SAMPLE SUBMITTED BY": "SADFSAFFAS",
+        "TEST REPORT NO": "FDAFDAS",
+        "ANALYSIS STARTING DATE": "2026-12-16",
+        "ANALYSIS END DATE": "2026-12-17",
+        "ULR_NO": "TC7117226000000833F",
+        "DISCIPLINE": "Chemical Testing",
+        "GROUP": "Drinking Water",
+        "DATE OF SAMPLE RECEIPT": "2026-12-11",
+        "DATE OF ISSUE": "2026-12-03",
+        "SAMPLE ID": "ABC",
+        "MODE OF SAMPLE": "DASF",
+        "MAIN SOURCE": "ASFD",
+        "SAMPLE_SOURCE": "FDSAFD",
+        "HABITATION": "FDASFD",
+        "SAMPLE TYPE": "ASFDAS",
+        "LOCATION": "Bhayli Vadodara Rural Gujarat",
+        "VILLAGE": "Bhayli",
+        "TALUKA": "Vadodara Rural",
+        "DISTRICT": "Vadodara            ",
+        "LATITUDE": "22.289884",
+        "LONGITUDE": "73.129919"
+    },
+    "HEADER_COUNT": 7,
+    "TOTAL_LOG_COUNT": 13,
+    "LOGS_HEADER": [
+        "SR_NO",
+        "PARAMETER",
+        "UNIT",
+        "REFERENCE METHOD",
+        "ANALYTICAL VALUE",
+        "ACCEPTABLE_LIMIT",
+        "PERMISSIBLE_LIMIT"
+    ],
+    "REPORT_LOGS": {
+        "R_1": [
+            "1",
+            "COLOUR  ",
+            "HAZEN",
+            "APHA (24ᵗʰ Ed.2023) Method: 2120 B",
+            "N/A",
+            "5",
+            "15"
+        ],
+        "R_2": [
+            "2",
+            "ODOUR  ",
+            "Qualitative",
+            "IS 3025 (Part 5)-2018 (Second Revision)",
+            "asbc.abcabcabc",
+            "Agreeable",
+            "Agreeable"
+        ],
+        "R_3": [
+            "3",
+            "TASTE  ",
+            "Qualitative",
+            "IS 3025 (Part 8)",
+            "abscabcabcab.a",
+            "Agreeable",
+            "Agreeable"
+        ],
+        "R_4": [
+            "4",
+            "TURBIDITY  ",
+            "NTU",
+            "APHA (24ᵗʰ Ed.2023) Method: 2130 B",
+            "N/A",
+            "1",
+            "5"
+        ],
+        "R_5": [
+            "5",
+            "PH at 25°C",
+            " ",
+            "APHA (24ᵗʰ Ed.2023) Method: 4500 H⁺ B",
+            "N/A",
+            "6.5 to 8.5",
+            "No relaxation"
+        ],
+        "R_6": [
+            "6",
+            "CONDUCTIVITY at 25°C",
+            "μS/cm",
+            "APHA (24ᵗʰ Ed.2023) Method: 2510 B",
+            "N/A",
+            "-",
+            "-"
+        ],
+        "R_7": [
+            "7",
+            "TOTAL DISSOLVED SOLIDS  ",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 2540 C",
+            "N/A",
+            "500",
+            "2000"
+        ],
+        "R_8": [
+            "8",
+            "TOTAL HARDNESS (as CaCO₃)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 2340 C",
+            "N/A",
+            "200",
+            "600"
+        ],
+        "R_9": [
+            "9",
+            "CALCIUM (as Ca⁺²)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 3500 Ca⁺² B",
+            "N/A",
+            "75",
+            "200"
+        ],
+        "R_10": [
+            "10",
+            "MAGNESSIUM (as Mg⁺²)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 3500-Mg⁺² B",
+            "N/A",
+            "30",
+            "100"
+        ],
+        "R_11": [
+            "11",
+            "CHLORIDE (as Cl⁻)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 4500-Cl⁻ B",
+            "N/A",
+            "250",
+            "1000"
+        ],
+        "R_12": [
+            "12",
+            "SULPHATE (as SO₄⁻²",)
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 4500-SO₄⁻² E",
+            "N/A",
+            "200",
+            "400"
+        ],
+        "R_13": [
+            "13",
+            "NITRATE (as NO₃⁻)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 4500-NO₃⁻ B",
+            "N/A",
+            "45",
+            "No relaxation"
+        ],
+        "R_14": [
+            "14",
+            "FLUORIDE (as F⁻)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 4500-F⁻ C",
+            "N/A",
+            "1",
+            "1.5"
+        ],
+        "R_15": [
+            "15",
+            "TOTAL ALKALINITY (as CaCO₃)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 2320 B",
+            "N/A",
+            "200",
+            "600"
+        ],
+        "R_16": [
+            "16",
+            "CHLORINE (as Cl₂)",
+            "mg/l",
+            "APHA (24ᵗʰ Ed.2023) Method: 4500-Cl₂ C",
+            "N/A",
+            "400",
+            "600"
+        ]
+    }
+}
+
+===============================================================================================================
+
+API : https://192.168.0.106/REPORT_LOGS?FILE_PATH=%2Fsdcard%2F261214-21001011%2FDEFAULT_FOLDER%2FSAMPLES%2FABC.csv&LOG_START=1&LOG_END=20&PAGE_NO=1&MAX_LOG_COUNT=6
+
+METHOD : GET
+
+
+{
+    "SD_LOG_RECORD": {
+        "LOGS_HEADER": [
+            "DATE",
+            "TIME",
+            "PROCESS DEVICE",
+            "PARAMETER",
+            "DEFAULT",
+            "UNIT",
+            "REF METHOD",
+            "ANALYTICAL",
+            "R_LIMIT",
+            "L_LIMIT",
+            "LOCATION"
+        ],
+        "LOG_COUNT": 6,
+        "CURRENT_REPORT_LOG": 6,
+        "TOTAL_REPORT_LOG": 6,
+        "AVAILABLE_REPORT_LOG": 65530,
+        "HEADER_COUNT": 11,
+        "HEADER_TYPE": "SAMPLES",
+        "DCN_MAC": "7C:0C:5F:57:24:B4",
+        "DCN_SR_NO": "261214-21001011",
+        "DCN_NAME": "DCN-261130-21000606",
+        "META_DETAILS": {
+            "SAMPLE_ID": "ABC",
+            "CREATED_DATE": "2026-12-16 13:33:10",
+            "USER_ID": "ADMIN",
+            "LONGITUDE": "73.129919",
+            "LATITUDE": "22.289884",
+            "SAMPLE_ADDRESS": "Bhayli Vadodara Rural Gujarat",
+            "SUBMITTED_DATE": "2026-12-11",
+            "DATE_OF_ISSUE": "2026-12-03",
+            "CUSTOMER NAME ": "FSAFD",
+            "CUSTOMER_ADDRESS": "SAFDSAFSAF",
+            "SAMPLE_SOURCE": "FDSAFD",
+            "MAIN_SOURCE": "ASFD",
+            "MODE_OF_SAMPLE": "DASF",
+            "HABITATION": "FDASFD",
+            "SAMPLE_TYPE": "ASFDAS",
+            "TEST_REPORT_NO": "FDAFDAS",
+            "CUSTOMER_REF_NO": "ASF"
+        },
+        "REPORT_LOGS": [
+            [
+                "2026-12-16",
+                "13:33:17",
+                "OTHER_PARAMETER",
+                "ODOUR",
+                "",
+                "Qualitative",
+                "IS 3025 (Part 5)-2018",
+                "0.00erqerq",
+                "Agreeable",
+                "Agreeable",
+                "Bhayli- Vadodara Rura"
+            ],
+            [
+                "2026-12-16",
+                "13:33:18",
+                "OTHER_PARAMETER",
+                "TASTE",
+                "",
+                "Qualitative",
+                "IS 3025 (Part 8)",
+                "0.00qwrewqr",
+                "Agreeable",
+                "Agreeable",
+                "Bhayli- Vadodara Rura"
+            ],
+            [
+                "2026-12-17",
+                "12:36:18",
+                "OTHER_PARAMETER",
+                "ODOUR",
+                "",
+                "Qualitative",
+                "IS 3025 (Part 5)-2018",
+                "abc.abcabcabcab",
+                "Agreeable",
+                "Agreeable",
+                "Bhayli- Vadodara Rura"
+            ],
+            [
+                "2026-12-17",
+                "12:36:18",
+                "OTHER_PARAMETER",
+                "TASTE",
+                "",
+                "Qualitative",
+                "IS 3025 (Part 8)",
+                "abcabcabcab.abc",
+                "Agreeable",
+                "Agreeable",
+                "Bhayli- Vadodara Rura"
+            ],
+            [
+                "2026-12-17",
+                "16:29:38",
+                "OTHER_PARAMETER",
+                "ODOUR",
+                "",
+                "Qualitative",
+                "IS 3025 (Part 5)-2018",
+                "asbc.abcabcabca",
+                "Agreeable",
+                "Agreeable",
+                "Bhayli- Vadodara Rura"
+            ],
+            [
+                "2026-12-17",
+                "16:29:38",
+                "OTHER_PARAMETER",
+                "TASTE",
+                "",
+                "Qualitative",
+                "IS 3025 (Part 8)",
+                "abscabcabcab.ab",
+                "Agreeable",
+                "Agreeable",
+                "Bhayli- Vadodara Rura"
+            ]
+        ]
+    }
+}
+
+
+===============================================================================================================
+
+API : https://192.168.0.106/DEVICE_DATA_LOGGER_CONFIGURATION
+
+METHOD : GET / PATCH
+
+{
+    "DEVICE_LOGGER_INFORMATION": {
+        "WIFI_SSID": "CZAR_IOT_DEPT",
+        "WIFI_PASSWORD": "12345678",
+        "WIFI_STRENGTH": "-12 dbi:(100%)",
+        "WIFI_STA_IP_STR": "192.168.0.106",
+        "WIFI_AP_IP_STR": "",
+        "WIFI_MODE": "STATION_MODE",
+        "SOFTWARE_VERSION": "V11.1",
+        "HARDWARE_VERSION": "V11.1",
+        "MAC_ADDRESS": "7C:0C:5F:57:24:B4",
+        "SERIAL_NUMBER": "261214-21001011",
+        "DATE_TIME": "2026-12-17 16:38:16",
+        "DEVICE_UPTIME": "0D-00:20:11",
+        "DEVICE_NAME": "DCN-261130-21000606",
+        "DEVICE_PROTOCOL": "MODBUS_RTU",
+        "ZONE_NAME": "IOT_LAB",
+        "SYSTEM_STATUS": "ONLINE",
+        "DEVICE_PARITY": "NONE",
+        "DEVICE_BAUD_RATE": "9600",
+        "DEVICE_STOP_BITS": "1",
+        "DEVICE_DATA_BITS": "8",
+        "DEVICE_DATA_SCAN_RATE": 800,
+        "INVENTORY": 200,
+        "SERVER_SYNC_TIME": 0,
+        "SAMPLE_LIFE_TIME": "12",
+        "SERVER_LAST_SYNC": "",
+        "SERVER_URL": "",
+        "SET_DATE_TIME": "",
+        "DEVICE_BLUETOOTH_INFORMATION": {
+            "BLE_NAME": "tg",
+            "BLE_MAC": "90:39:5E:1A:F7:5A",
+            "BLE_STATUS": "DISCONNECTED",
+            "BLE_VERSION": "Version 5.1",
+            "BLE_STENGTH": "-50 dBm"
+        }
+    }
+}
+
+
+===============================================================================================================
+
+API : https://192.168.0.106/WIFI_CONFIGURATION
+
+METHOD : GET / POST
+
+
+{
+    "WIFI_CONFIGURATION": {
+        "RSSI_DBI": -11,
+        "RSSI_PER": 100,
+        "AP_SSID_AP_MODE": "",
+        "AP_PASSWORD_AP_MODE": "",
+        "AP_SSID_STA_MODE": "CZAR_IOT_DEPT",
+        "AP_PASSWORD_STA_MODE": "12345678",
+        "MAC_ADDRESS_STR": "7C:0C:5F:57:24:B4",
+        "ESP_SERIAL_NUMBER_STR": "261214-21001011",
+        "STA_IP_STR": "192.168.0.106",
+        "AP_IP_STR": "",
+        "HOST_NAME_STR": "DCN-261130-21000606",
+        "WIFI_STRENGTH": "-11 dbi:(100%)",
+        "WIFI_SETTING": {
+            "STATIC_DYNAMIC_IP": "DYNAMIC",
+            "STATIC_IP": "192.168.0.50",
+            "GATEWAY_IP": "192.168.0.1",
+            "RSSI_EVA_STR": "Excellent",
+            "WIFI_MODE": "STATION_MODE",
+            "STA_AUTO_SWITCHING": "DISABLE",
+            "STA_AUTO_SWITCHING_SCAN_RATE": 8000,
+            "CHANNEL_AP": 1,
+            "MAX_STA_CONN_AP": 10,
+            "MAX_AP_LIST": 16,
+            "MAX_CONN_RETRY": 5
+        }
+    }
+}
+
+
+// USE POST FOR UPDATE
+
+
+===============================================================================================================
+
+API :  https://192.168.0.106/GET_WIFI_AVAILABLE_NETWORK
+
+METHOD : GET / POST
+
+
+{
+    "NETWORK_COUNT": 16,
+    "AVAILABLE_WIFI_NETWORKS": [
+        {
+            "SSID": "CZAR_IOT_DEPT",
+            "RSSI": -11,
+            "RSSI_PER": 100,
+            "RSSI_STR": "Excellent",
+            "CHANNEL": 5
+        },
+        {
+            "SSID": "",
+            "RSSI": -12,
+            "RSSI_PER": 100,
+            "RSSI_STR": "Excellent",
+            "CHANNEL": 5
+        },
+        {
+            "SSID": "SEWater_DCNV1-261214-21001011",
+            "RSSI": -42,
+            "RSSI_PER": 100,
+            "RSSI_STR": "Excellent",
+            "CHANNEL": 1
+        }
+    ]
+}
+
+===============================================================================================================
+
+
+API : 
+https://192.168.0.106/USER_CONFIGURATION?page=1
+
+METHOD : GET / PUT / POST / DELETE
+
+{
+    "USER_CONFIGURATION": {
+        "USER_TOTAL_COUNT": 2,
+        "USER_AVAILABLE_COUNT": 2,
+        "USERS": {
+            "U_1": {
+                "USER_ID": "MOHIT_USER",
+                "USER_NAME": "MOHIT PATEL",
+                "USER_DESIGNATION": "DEV",
+                "USER_ROLE": "USER"
+            },
+            "U_2": {
+                "USER_ID": "MOHIT_ADMIN",
+                "USER_NAME": "MOHIT ADMIN",
+                "USER_DESIGNATION": "DEV",
+                "USER_ROLE": "ADMIN"
+            }
+        }
+    }
+}
+
+
+// PUT
+{"USER_CONFIGURATION":{"USER_AVAILABLE_COUNT":2,"USERS":{"U_1":{"USER_ID":"MOHIT_USER","USER_NAME":"MOHIT PATEL","USER_DESIGNATION":"DEV2","USER_ROLE":"USER","USER_PASSWORD":""}}}}
+
+//POST
+{"USER_CONFIGURATION":{"USER_AVAILABLE_COUNT":2,"USERS":{"U_1":{"USER_ID":"FAFD","USER_NAME":"ADFA","USER_DESIGNATION":"DFAF","USER_PASSWORD":"AFDADF","USER_ROLE":"ADMIN"}}}}
+
+//DELETE
+{"USER_CONFIGURATION":{"USER_AVAILABLE_COUNT":3,"USERS":{"U_1":{"USER_ID":"FAFDA"}}}}
+
+
+===============================================================================================================
+
+API :
+https://192.168.0.106/REPORT_DEFAULT_CONFIGURATION
+
+METHOD : GET / PATCH / DELETE
+
+{
+    "LIST_COUNT": 16,
+    "LISTS": {
+        "L_1": {
+            "PARAM": "COLOUR",
+            "DEF": " ",
+            "UNIT": "HAZEN",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 2120 B",
+            "R_LIMIT": "5",
+            "P_LIMIT": "15"
+        },
+        "L_2": {
+            "PARAM": "ODOUR",
+            "DEF": " ",
+            "UNIT": "Qualitative",
+            "REF_METHOD": "IS 3025 (Part 5)-2018 (Second Revision)",
+            "R_LIMIT": "Agreeable",
+            "P_LIMIT": "Agreeable"
+        },
+        "L_3": {
+            "PARAM": "TASTE",
+            "DEF": " ",
+            "UNIT": "Qualitative",
+            "REF_METHOD": "IS 3025 (Part 8)",
+            "R_LIMIT": "Agreeable",
+            "P_LIMIT": "Agreeable"
+        },
+        "L_4": {
+            "PARAM": "TURBIDITY",
+            "DEF": " ",
+            "UNIT": "NTU",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 2130 B",
+            "R_LIMIT": "1",
+            "P_LIMIT": "5"
+        },
+        "L_5": {
+            "PARAM": "PH",
+            "DEF": "at 25°C",
+            "UNIT": " ",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 4500 H⁺ B",
+            "R_LIMIT": "6.5 to 8.5",
+            "P_LIMIT": "No relaxation"
+        },
+        "L_6": {
+            "PARAM": "CONDUCTIVITY",
+            "DEF": "at 25°C",
+            "UNIT": "μS/cm",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 2510 B",
+            "R_LIMIT": "-",
+            "P_LIMIT": "-"
+        },
+        "L_7": {
+            "PARAM": "TOTAL DISSOLVED SOLIDS",
+            "DEF": " ",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 2540 C",
+            "R_LIMIT": "500",
+            "P_LIMIT": "2000"
+        },
+        "L_8": {
+            "PARAM": "TOTAL HARDNESS",
+            "DEF": "(as CaCO₃)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 2340 C",
+            "R_LIMIT": "200",
+            "P_LIMIT": "600"
+        },
+        "L_9": {
+            "PARAM": "CALCIUM",
+            "DEF": "(as Ca⁺²)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 3500 Ca⁺² B",
+            "R_LIMIT": "75",
+            "P_LIMIT": "200"
+        },
+        "L_10": {
+            "PARAM": "MAGNESSIUM",
+            "DEF": "(as Mg⁺²)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 3500-Mg⁺² B",
+            "R_LIMIT": "30",
+            "P_LIMIT": "100"
+        },
+        "L_11": {
+            "PARAM": "CHLORIDE",
+            "DEF": "(as Cl⁻)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 4500-Cl⁻ B",
+            "R_LIMIT": "250",
+            "P_LIMIT": "1000"
+        },
+        "L_12": {
+            "PARAM": "SULPHATE",
+            "DEF": "(as SO₄⁻²",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 4500-SO₄⁻² E",
+            "R_LIMIT": "200",
+            "P_LIMIT": "400"
+        },
+        "L_13": {
+            "PARAM": "NITRATE",
+            "DEF": "(as NO₃⁻)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 4500-NO₃⁻ B",
+            "R_LIMIT": "45",
+            "P_LIMIT": "No relaxation"
+        },
+        "L_14": {
+            "PARAM": "FLUORIDE",
+            "DEF": "(as F⁻)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 4500-F⁻ C",
+            "R_LIMIT": "1",
+            "P_LIMIT": "1.5"
+        },
+        "L_15": {
+            "PARAM": "TOTAL ALKALINITY",
+            "DEF": "(as CaCO₃)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 2320 B",
+            "R_LIMIT": "200",
+            "P_LIMIT": "600"
+        },
+        "L_16": {
+            "PARAM": "CHLORINE",
+            "DEF": "(as Cl₂)",
+            "UNIT": "mg/l",
+            "REF_METHOD": "APHA (24ᵗʰ Ed.2023) Method: 4500-Cl₂ C",
+            "R_LIMIT": "400",
+            "P_LIMIT": "600"
+        }
+    }
+}
+
+
+
+//PATCH
+
+{"LIST_COUNT":2,"LISTS":{"L_1":{"PARAM":"CALCIUM","DEF":"(as Ca⁺²)","UNIT":"mg/l","REF_METHOD":"APHA (24ᵗʰ Ed.2023) Method: 3500 Ca⁺² B","R_LIMIT":"75","P_LIMIT":"200"},"L_2":{"PARAM":"CHLORIDE","DEF":"(as Cl⁻)","UNIT":"mg/l","REF_METHOD":"APHA (24ᵗʰ Ed.2023) Method: 4500-Cl⁻ B","R_LIMIT":"250","P_LIMIT":"1000"}}}
+
+//DELETE
+
+{"LIST_COUNT":0,"LISTS":{}}
+
+===============================================================================================================
+
+
+API : https://192.168.0.106/REPORT_META_DATA
+
+METHOD : GET / PUT
+
+{
+    "META_TOP_DETAILS": {
+        "R_H_LOGO_URL": "",
+        "L_H_LOGO_URL": "",
+        "R_H_1": "QF NO.CL/7.8/F-01",
+        "R_H_2": "TC-117",
+        "M_H_1": "Gujarat Water Supply & Sewerage Board",
+        "M_H_2": "Central Laboratory",
+        "M_H_3": "State Referral Institute",
+        "M_H_4": "Gujarat Jalseva Training Institute",
+        "M_H_5": "Sector-15, 'G' - Road, Gandhinagar - 382016"
+    },
+    "META_TEST_DETAILS": {
+        "ULR_NO": "TC7117226000000833F",
+        "DISICIPLINE": "Chemical Testing",
+        "GROUP": "Drinking Water"
+    },
+    "META_BOTTOM_DETAILS": {
+        "CHECKED_BY_NAME": "Prins Patel",
+        "CHECKED_BY_DES": "(Analyst)",
+        "ISSUED_BY_NAME": "Nisha Bhojak",
+        "ISSUED_BY_DES": "(Quality Manager)",
+        "M_F_1": "Sector-15, 'G'-Road, Gandhinagar-382016",
+        "L_F_1": "O.W.No CL/GJTI/263/of 2026, Dt. 22/May/2026",
+        "M_F_1": "Sector-15, 'G'-Road, Gandhinagar-382016",
+        "M_F_2": "Phone No.:- (079) 23246694, Fax No.:- (079) 23223243, E-mail: cl.gjti.20@gmail.com"
+    }
+}
+
+===============================================================================================================
+
+API : https://192.168.0.106/REPORT_LOGO_1
+API : https://192.168.0.106/REPORT_LOGO_2
+
+METHOD : GET / POST / DELETE
+
+===============================================================================================================
+===============================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+API : http:192.168.4.1//LIVE_DATA?ID=<sampleId>&MODULE= 1/2  OR ELECTROCHEMISTRY/PHOTOMETER       METHOD HTTP_GET ||  ws:192.168.4.1//LIVE_DATA
+JSON FORMAT: 
+
+{
+    "DCN_SERIAL_NO": "251017-21000505",
+    "DCN_MAC": "08:D1:F9:DC:11:80",
+    "ZONE_NAME": "IoT_Zone",
+    "SYSTEM_STATUS": "ONLINE",
+    "DEVICE_UPTIME": "0D 01:18:00",
+    "WIFI_CONNECTED_RSSI": 0,
+    "WIFI_CONNECTED_RSSI_PER": 0,
+    "WIFI_CONNECTED_RSSI_EVA_STR": "",
+    "WIFI_STRENGTH": "0 dbi:(0%)",
+
+    "SELECTED_DEVICE":"SENSO_DIRECT_150",
+    "SELECTED_SAMPLE_ID": "",
+    "PROCESS_MODULE":"ELECTROCHEMISTRY",
+
+"PROCESS_MODULE" : { //PROCESS_MODULE ELECTROCHEMISTRY
+
+"LIVE_DATA":{
+
+        "ACTIVE_TEST":"PH",
+	"UPPER_DIS":"PH 6.34 ",
+	"LOWER_DIS": "TEMP :38 C ",
+        "DEVICE_STATUS"  : //CONNECTED // DISCOUNTED
+        "DEVICE_LAST_SYNC" : "2026-08-14T12:00:00Z",
+	},
+		
+    "LIST_COUNT": 5,
+    "LISTS":{
+            "L_1": {
+                "PARM_NAME": "PH", 
+                "PARM_VALUE": "7.87",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                 "STATUS" : ""  ,
+            }, 
+            "L_2": {
+                "PARM_NAME": "TDS",
+                "PARM_VALUE": "0",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                 "STATUS" : ""  ,
+            }
+
+           "L_3": {
+                "PARM_NAME": "CONDUCTIVITY",
+                "PARM_VALUE": "0",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                 "STATUS" : ""  ,
+            }
+
+           "L_4": {
+                "PARM_NAME": "DO",
+                "PARM_VALUE": "0",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                 "STATUS" : ""  ,
+            }
+           "L_5": {
+                "PARM_NAME": "ORP",
+                "PARM_VALUE": "0",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                 "STATUS" : ""  ,
+            }
+
+            }
+
+
+      }  
+
+}
+
+API : http:192.168.4.1//USER_CONFIGURATION   METHOD HTTP_POST // UPDATE // DELETE 
+JSON FORMAT:
+{
+  "SAMPLE_CONFIGURATION": {
+    "USER_AVAILABLE_COUNT": 10, // OPTIONAL
+
+    "USERS":{
+            "U_1": {
+                "USER_ID": 1334, // IMP  // UPDATE // DELETE 
+                "USER_NAME": "FACTORY ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_PASSWORD": "MOHIT_123",
+                "USER_DESIGNATION": "mohit patel"
+                },
+ 
+            }
+    }
+}
+
+RESPONSE //
+HTTP 200 OK
+{
+"STATUS_CODE": 200,400, 500K, 405
+"MESSAGE": "User created successfully",
+}
+
+//POST JSON FORMAT
+API : http:192.168.4.1//SAMPLE_CONFIGURATION   METHOD HTTP_POST
+
+JSON FORMAT:
+{
+  "SAMPLE_CONFIGURATION": {
+    "SAMPLE_AVAILABLE_COUNT": 10, // OPTIONAL
+    "NEW_SAMPLE_ADD_COUNT": 1,
+    "SAMPLES":{
+            "S_1": {
+                "SAMPLE_ID": 1334,
+                "SAMPLE_NAME": "FACTORY ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "MOHIT_123",
+                "USER_NAME": "mohit patel"
+                },
+ 
+            }
+    }
+}
+
+
+
+// GET JSON
+API : http:192.168.4.1//SAMPLE_CONFIGURATION    METHOD HTTP_GET 
+
+JSON FORMAT:
+{
+    "SAMPLE_CONFIGURATION": {
+        "SAMPLE_AVAILABLE_COUNT": 12,
+        "SAMPLES": {
+            "S_1": {
+                "SAMPLE_ID": 1324,
+                "SAMPLE_NAME": "FACTORY ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "MOHIT@123",
+                "USER_NAME": "mohit patel"
+            },
+            "S_2": {
+                "SAMPLE_ID": 1444,
+                "SAMPLE_NAME": "FACTORY 2 ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "PETER@123",
+                "USER_NAME": "PETER PAWAR"
+            },
+            "S_3": {
+                "SAMPLE_ID": 1334,
+                "SAMPLE_NAME": "FACTORY 3",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "HARSH@123",
+                "USER_NAME": "HARSH"
+            },
+            "S_4": {
+                "SAMPLE_ID": 1334,
+                "SAMPLE_NAME": "FACTORY 4",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "hakaa@123",
+                "USER_NAME": "HAKAA"
+            },
+            "S_5": {
+                "SAMPLE_ID": 1444,
+                "SAMPLE_NAME": "FACTORY 2 ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "suuuuu@123",
+                "USER_NAME": "suuuu"
+            },
+            "S_6": {
+                "SAMPLE_ID": 2234,
+                "SAMPLE_NAME": "FACTORY 324",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "sfdg@123",
+                "USER_NAME": "sdfg"
+            },
+            "S_7": {
+                "SAMPLE_ID": 1434,
+                "SAMPLE_NAME": "FACTORy 646 ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "wsgf@123",
+                "USER_NAME": "ghjgf"
+            },
+            "S_8": {
+                "SAMPLE_ID": 1324,
+                "SAMPLE_NAME": "FACTORY ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "MOHIT@123",
+                "USER_NAME": "mohit patel"
+            },
+            "S_9": {
+                "SAMPLE_ID": 1444,
+                "SAMPLE_NAME": "FACTORY 2 ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "PETER@123",
+                "USER_NAME": "PETER PAWAR"
+            },
+            "S_10": {
+                "SAMPLE_ID": 1324,
+                "SAMPLE_NAME": "FACTORY ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "MOHIT@123",
+                "USER_NAME": "mohit patel"
+            },
+            "S_11": {
+                "SAMPLE_ID": 1334,
+                "SAMPLE_NAME": "FACTORY ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "MOHIT@123",
+                "USER_NAME": "mohit patel"
+            },
+            "S_12": {
+                "SAMPLE_ID": 1334,
+                "SAMPLE_NAME": "FACTORY ",
+                "CREATE_DATE_TIME": "2026-08-14T12:00:00Z",
+                "USER_ID": "MOHIT@123",
+                "USER_NAME": "mohit patel"
+            }
+        }
+    }
+}
+/////////////////////////////////////////////////////
+2  > Select Sample from Dropdown:
+
+1 = ELECTROCHEMISTRY 2 = PHOTOMETER
+GET /SAMPLE_MANAGER_CONFIGURATION?ID=<sampleId>&MODULE= 1/2  OR ELECTROCHEMISTRY/PHOTOMETER
+
+RESPONSE //
+{
+"STATUS_CODE": 200,400,500,405 
+"MESSAGE": "INVALID" ,"SUCCESS", "ALREADY PROCESS" //( PAST TEST DONE)
+}
+
+
+//////////////////////////////////////////////////
+
+
+3 > Click "CONNECT" AND DISCOUNT Button: 
+
+• API (Electrochemistry): GET /DEVICE_CONNECTION?STATE =CONNECT / DISCONNECT  &module= 1/2  OR ELECTROCHEMISTRY/PHOTOMETER
+
+ ON  CONNECTED  = ENABLE  SAVE&UPDATE BUTTON  
+ ON  DISCOUNT  = DISABLE SAVE&UPDATE BUTTON  
+
+ WAIT FOR RESPONE TILL STATUS CODE 200 SUCCESS ELSE DISABLE SAVE&UPDATE BUTTON  
+
+RESPONSE
+{
+"STATUS_CODE": 200,400,500,405 
+"MESSAGE": "INVALID" ,"CONNECTED"/"DISCONNECTED"
+}
+
+
+///////////////////////////////
+
+
+4 > Click "Save & Update" Button:
+• API: GET /SAVE_UPDATE?ID=<sampleId>&MODULE= 1/2  OR ELECTROCHEMISTRY/PHOTOMETER  & ACTIVE_TEST = "PH" // FROM LIVE DATA 
+RESPONSE
+{
+"STATUS_CODE": 200,400,500,405 
+"MESSAGE": "INVALID" ,"SUCCESS"
+}
+

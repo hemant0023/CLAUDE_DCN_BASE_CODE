@@ -1,0 +1,1 @@
+typedef struct mbedtls_ssl_context mbedtls_ssl_context;

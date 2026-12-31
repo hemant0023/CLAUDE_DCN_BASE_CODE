@@ -1,0 +1,14 @@
+# ESP32-S3, 16 MB flash. Two program slots for updates over the network.
+# Name,   Type, SubType,  Offset,   Size
+nvs,      data, nvs,      0x9000,   0x10000
+otadata,  data, ota,      0x19000,  0x2000
+phy_init, data, phy,      0x1b000,  0x1000
+ota_0,    app,  ota_0,    0x20000,  4M
+ota_1,    app,  ota_1,    0x420000, 4M
+storage,  data, spiffs,   0x820000, 4M
+coredump, data, coredump, 0xc20000, 64K
+logos,    data, 0x40,     0xc30000, 256K
+devices,  data, nvs,      0xc70000, 512K
+report_logo, data, 0x41,  0xcf0000, 128K
+certs,    data, spiffs,   0xd10000, 128K
+templates, data, nvs,     0xd30000, 1M

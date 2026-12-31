@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web pages missing</title>
+<style>body{font:16px sans-serif;max-width:26rem;margin:2rem auto;padding:0 1rem;color:#1f2937}
+label{display:block;margin:1rem 0 .3rem}input,button{font:inherit;width:100%;padding:.6rem;box-sizing:border-box}
+button{margin-top:1.2rem;background:#1f2937;color:#fff;border:0}p[role]{min-height:3rem}</style></head><body>
+<h1>Install the web pages</h1>
+<p>The device works, but its web pages are missing or damaged. Log in as an administrator and choose the file
+storage.bin.</p>
+<form id="f"><label for="u">User name</label><input id="u" autocomplete="username" required>
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>
+<label for="s">File storage.bin</label><input id="s" type="file" accept=".bin" required>
+<button id="b">Install</button></form><p id="m" role="status"></p>
+<script>
+const $=i=>document.getElementById(i),say=t=>$('m').textContent=t;
+const call=async(p,h,b)=>{const r=await fetch('/api/v1'+p,{method:'POST',headers:h,body:b}),j=await r.json();
+if(!r.ok)throw Error(j.ERROR?j.ERROR.REASON:'Error '+r.status);return j};
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;try{say('Logging in');
+const l=await call('/login',{'Content-Type':'application/json'},JSON.stringify({USER_ID:$('u').value,USER_PASSWORD:$('p').value}));
+const h={Authorization:'Bearer '+l.DATA.ACCESS_TOKEN};say('Sending the file, this takes a few minutes');
+const d=await $('s').files[0].arrayBuffer(),x=new Uint8Array(await crypto.subtle.digest('SHA-256',d));
+h['X-File-SHA256']=[...x].map(v=>v.toString(16).padStart(2,'0')).join('');await call('/update/web',h,d);
+await call('/device/restart',{Authorization:h.Authorization});say('Done. The device restarts, open this address again in 20 seconds.');
+}catch(x){say(x.message);$('b').disabled=false}};
+</script></body></html>

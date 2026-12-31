@@ -1,0 +1,6 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+FRONTEND_UI/dist/
+main/LORA_KEY.h

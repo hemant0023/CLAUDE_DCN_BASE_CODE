@@ -1,0 +1,23 @@
+{
+  "ID": "WATER_CONTROLLER",
+  "LABEL": "Water controller",
+  "NOTE": "Tank level and pump motors",
+  "GROUP": "CUSTOM_CONTROLLER",
+  "STEPS": [
+    {
+      "ID": "PART",
+      "LABEL": "What do you add",
+      "OPTIONS": [
+        {
+          "ID": "BOARD",
+          "LABEL": "Tank and motors of this device",
+          "NOTE": "Shows and records the level and the motors",
+          "TEMPLATE": "WATER",
+          "SET": {"PORT": "BOARD"}
+        },
+        {"ID": "LEVEL_SENSOR", "LABEL": "Level sensor, 4-20 mA", "NOTE": "Over an analog input module", "TEMPLATE": "WS-AI8-420"},
+        {"ID": "LEVEL_VOLT", "LABEL": "Level sensor, voltage", "NOTE": "Over an analog input module", "TEMPLATE": "WS-AI8-V"}
+      ]
+    }
+  ]
+}

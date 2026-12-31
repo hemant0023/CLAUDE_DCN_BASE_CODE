@@ -1,0 +1,31 @@
+{
+  "ID": "CUSTOM_CONTROLLER",
+  "LABEL": "CUSTOM CONTROLLER",
+  "NOTE": "Controllers that are made for one project",
+  "STEPS": [
+    {
+      "ID": "PART",
+      "LABEL": "What do you add",
+      "OPTIONS": [
+        {
+          "ID": "PINS",
+          "LABEL": "Pins of this device",
+          "NOTE": "Records the inputs and outputs of this board",
+          "TEMPLATE": "BOARD-IO",
+          "SET": {"PORT": "BOARD"}
+        },
+        {
+          "ID": "MODBUS",
+          "LABEL": "Module with Modbus",
+          "NOTE": "Enter its registers",
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "VALUE_1", "LABEL": "Value 1", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+              {"NAME": "VALUE_2", "LABEL": "Value 2", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

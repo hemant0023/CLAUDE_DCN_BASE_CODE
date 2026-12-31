@@ -1,0 +1,38 @@
+# For both boards. The values of one board are in sdkconfig.defaults.esp32s3 and sdkconfig.defaults.esp32.
+# This line only chooses the board when none is set: idf.py set-target esp32s3 or esp32
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# WiFi code from flash: a little slower, about 25 KB more internal memory for tasks and TLS
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Same values as the ESP32 build had
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=6000
+CONFIG_HTTPD_MAX_URI_LEN=1000
+CONFIG_HTTPD_PURGE_BUF_LEN=4096
+CONFIG_HTTPD_WS_SUPPORT=y
+# With =y the web server waits for itself for ever when 6 connections and the live values end together
+CONFIG_HTTPD_QUEUE_WORK_BLOCKING=n
+CONFIG_LWIP_UDP_RECVMBOX_SIZE=32
+CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP=y
+CONFIG_ESP_HTTPS_SERVER_ENABLE=y
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=5096
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=15
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=24
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=100
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=5072
+CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=16384
+CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN=4096
+# Must stay off: with it the receive buffer shrinks to the size of the send buffer (4 KB) after the handshake,
+# and every request above that, such as a large setting or a file, breaks the connection (error -0x7100)
+CONFIG_MBEDTLS_SSL_VARIABLE_BUFFER_LENGTH=n
+# HTTPD_LOG_PURGE_DATA stays off: it prints request bodies, passwords too
+# Load of the processor on the page Dashboard, see SYSTEM_STATUS.c
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+CONFIG_MDNS_TASK_PRIORITY=1

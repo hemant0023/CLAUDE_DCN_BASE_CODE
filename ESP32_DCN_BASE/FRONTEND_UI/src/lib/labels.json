@@ -1,0 +1,261 @@
+{
+ "device": {
+  "DEVICE_NAME": "Device name",
+  "SERIAL_NUMBER": "Serial number",
+  "ZONE_NAME": "Zone",
+  "AREA_NAME": "Area",
+  "GROUP_NAME": "Group",
+  "OPERATION": "Type of operation",
+  "RESTART": "Restart device",
+  "FACTORY_RESET": "Factory reset",
+  "BACKUP": "Backup and restore all settings"
+ },
+ "logging": {
+  "DEVICE_STORAGE_RATE": "Send values to the cloud server every, also by MQTT and to the local HTTP server. It saves nothing on the SD card",
+  "SERVER_SYNC_TIME": "Server sync time",
+  "SD_FULL_ACTION": "What to do when the SD card is full"
+ },
+ "slave-communication": {
+  "COMM_ERROR_BLOCK": "Communication error block: stop sending to a slave with too many errors",
+  "MAX_ERROR_COUNT": "Max error count, one after the other. An answer sets the count to 0",
+  "TEST_AGAIN_S": "Test a blocked slave again every"
+ },
+ "clock": {
+  "DATE_TIME": "Set date and time",
+  "TIME_ZONE": "Time zone",
+  "NTP_ENABLED": "Get time from the internet (NTP)",
+  "NTP_SERVER": "NTP server"
+ },
+ "wifi": {
+  "WIFI_MODE": "WiFi mode",
+  "SSID": "Network name (SSID)",
+  "PASSWORD": "WiFi password",
+  "WIFI_SECURITY": "Security of the network",
+  "STATIC_DYNAMIC_IP": "Address type",
+  "STATIC_IP": "Fixed IP address",
+  "GATEWAY_IP": "Gateway",
+  "SUBNET_MASK": "Subnet mask",
+  "DNS_1": "First DNS server",
+  "DNS_2": "Second DNS server",
+  "MAX_CONN_RETRY": "Connection tries",
+  "STA_AUTO_SWITCHING": "Change to the stronger network by itself",
+  "STA_AUTO_SWITCHING_SCAN_RATE": "Look for networks every",
+  "AP_SSID": "Hotspot name",
+  "AP_PASSWORD": "Hotspot password",
+  "CHANNEL_AP": "Hotspot channel",
+  "MAX_STA_CONN_AP": "Hotspot devices at one time"
+ },
+ "ethernet": {
+  "ENABLED": "Use Ethernet",
+  "IP_MODE": "Address type",
+  "STATIC_IP": "Fixed IP address",
+  "SUBNET_MASK": "Subnet mask",
+  "GATEWAY_IP": "Gateway",
+  "DNS_1": "First DNS server",
+  "DNS_2": "Second DNS server",
+  "HOST_NAME": "Host name"
+ },
+ "communication": {
+  "TYPE": "Send messages over",
+  "ETHERNET_IN_AUTO": "Add Ethernet to the automatic choice",
+  "FALLBACK_AFTER_S": "Change to the next way after",
+  "STORE_AND_SEND": "Keep data while offline and send it later"
+ },
+ "gsm": {
+  "GSM_ENABLED": "GSM module connected",
+  "GSM_APN": "Access point name (APN)",
+  "GSM_USER": "APN user name",
+  "GSM_SECRET": "APN password",
+  "GSM_PIN": "SIM PIN",
+  "GSM_STATE": "Show signal, operator and SIM state"
+ },
+ "lora": {
+  "LORA_ENABLED": "Use LoRa",
+  "LORA_RANGE": "Range",
+  "LORA_FREQUENCY_KHZ": "Frequency",
+  "LORA_SPREADING_FACTOR": "Spreading factor",
+  "LORA_BANDWIDTH_KHZ": "Bandwidth",
+  "LORA_CODING_RATE": "Coding rate",
+  "LORA_POWER_DBM": "Transmit power",
+  "LORA_NETWORK_ID": "Network ID",
+  "LORA_DEVICE_ID": "Device ID",
+  "LORA_GATEWAY_ID": "Gateway ID",
+  "LORA_SEND_INTERVAL_S": "Send every"
+ },
+ "rs232": {
+  "ENABLED": "Use this port",
+  "PROTOCOL": "Protocol",
+  "BAUD_RATE": "Baud rate",
+  "DATA_BITS": "Data bits",
+  "PARITY": "Parity",
+  "STOP_BITS": "Stop bits",
+  "RESPONSE_TIMEOUT_MS": "Wait for a reply",
+  "POLLING_INTERVAL_MS": "Ask every",
+  "MAX_RETRY": "Tries",
+  "FLOW_CONTROL": "Flow control (RTS/CTS)"
+ },
+ "rs485": {
+  "ENABLED": "Use this port",
+  "PROTOCOL": "Protocol",
+  "BAUD_RATE": "Baud rate",
+  "DATA_BITS": "Data bits",
+  "PARITY": "Parity",
+  "STOP_BITS": "Stop bits",
+  "RESPONSE_TIMEOUT_MS": "Wait for a reply",
+  "POLLING_INTERVAL_MS": "Ask every",
+  "MAX_RETRY": "Tries"
+ },
+ "mqtt": {
+  "ENABLED": "Connect to this broker",
+  "HOST": "Broker address",
+  "TRANSPORT": "Connection",
+  "PORT": "Port",
+  "CLIENT_ID": "Client ID",
+  "USER_NAME": "User name",
+  "SECRET": "Password",
+  "BASE_TOPIC": "Base topic",
+  "QOS": "Delivery (QoS)",
+  "KEEP_ALIVE_S": "Keep alive",
+  "PUBLISH_INTERVAL_S": "Publish every",
+  "CLEAN_SESSION": "Clean session",
+  "RETAIN": "Broker keeps the last message (retain)",
+  "VERIFY_SERVER": "Check the broker's certificate",
+  "ONLINE_STATE": "Tell the broker ONLINE and OFFLINE",
+  "TIMEOUT_MS": "Time limit",
+  "BUFFER_BYTES": "Message buffer",
+  "WS_PATH": "WebSocket path",
+  "TEST": "Test connection"
+ },
+ "http": {
+  "SERVER_URL": "Server address",
+  "METHOD": "Method",
+  "AUTH_TYPE": "Sign in with",
+  "USER_NAME": "User name",
+  "SECRET": "Password or token",
+  "TIMEOUT_MS": "Time limit",
+  "SYNC_INTERVAL_S": "Send every",
+  "MAX_RETRY": "Tries",
+  "VERIFY_SERVER": "Check the server's certificate",
+  "KEEP_ALIVE": "Keep the connection open between two messages",
+  "HEADER_BYTES": "Longest header",
+  "TEST": "Test connection"
+ },
+ "web-server": {
+  "HTTPS_PORT": "HTTPS port",
+  "HTTP_REDIRECT": "Send browsers from http to https",
+  "HTTP_PORT": "HTTP port",
+  "WAIT_S": "Time limit of a request",
+  "CLIENT_CHECK": "Only clients with a certificate",
+  "KEEP_ALIVE": "Keep alive: ask silent clients whether they are still there",
+  "KEEP_ALIVE_S": "Ask after"
+ },
+ "cloud-server": {
+  "ENABLED": "Cloud server",
+  "PROTOCOL": "Protocol",
+  "SERVER_URL": "Server address",
+  "PORT": "Port",
+  "CLIENT_ID": "Client ID",
+  "CLOUD_DEVICE_ID": "Node ID",
+  "USER_NAME": "User name",
+  "SECRET": "Password or token",
+  "BASE_TOPIC": "Base topic",
+  "SYNC_INTERVAL_S": "Send the state of the DCN every",
+  "TIMEOUT_MS": "Time limit",
+  "MAX_RETRY": "Tries",
+  "VERIFY_SERVER": "Check the server's certificate",
+  "KEEP_ALIVE_S": "Keep alive",
+  "REMOTE_USER": "User for remote access",
+  "TEST": "Test connection"
+ },
+ "certificates": {
+  "DCN_CA": "Certificate of the authority above DCN_CERT, sent together with it. Optional",
+  "CLIENT_CA": "Certificate for client verification: checks the MQTT broker, the HTTP server, and with CLIENT_CHECK the browsers",
+  "CLOUD_CA": "Certificate that checks the cloud server"
+ },
+ "branding": {
+  "COMPANY_NAME": "Company name",
+  "PRODUCT_NAME": "Product name",
+  "LOGO": "Logo",
+  "LOGO_DARK": "Second logo for dark mode",
+  "HEADER_TEXT": "Header text",
+  "FOOTER_TEXT": "Footer text (bottom bar)",
+  "HEADER_COLOUR": "Header colour",
+  "ACCENT_COLOUR": "Accent colour",
+  "DEFAULT_THEME": "Default theme"
+ },
+ "report-settings": {
+  "LOGO": "Logo",
+  "LOGO_PLACE": "Place of the logo",
+  "HEADER_NAME": "Company or site name",
+  "HEADER_LINE_1": "First line below it",
+  "HEADER_LINE_2": "Second line below it",
+  "COLOUR": "Colour of headings and tables",
+  "SHOW_DEVICE": "Show the name of this device",
+  "FOOTER_TEXT": "Footer text",
+  "SHOW_USER": "Show who made the report",
+  "SHOW_PAGE_NUMBERS": "Show page numbers",
+  "SIGNATURES": "Places to sign, such as Prepared by"
+ },
+ "users": {
+  "USER_ID": "User ID",
+  "USER_NAME": "Name",
+  "USER_DESIGNATION": "Designation",
+  "USER_ROLE": "Role",
+  "USER_PASSWORD": "Password",
+  "USER_ACTIVE": "User active or disabled",
+  "EXTRA_PERMISSIONS": "Extra permissions for one user"
+ },
+ "roles": {
+  "ROLE_NAME": "Role name",
+  "PERMISSIONS": "Permissions of each role",
+  "IDLE_LOGOUT_MIN": "Log out when not used for",
+  "MAX_WRONG_LOGINS": "Lock after wrong logins",
+  "MIN_PASSWORD_LEN": "Shortest password"
+ },
+ "activity-log": {
+  "DOWNLOAD": "Download as PDF and Excel",
+  "LOG_SIZE_MB": "Space for the log"
+ },
+ "debug": {
+  "ENABLED": "Debug on or off",
+  "LEVEL": "Message level",
+  "TCA_DEBUG": "TCA",
+  "UART_DEBUG": "UART",
+  "MODBUS_DEBUG": "MODBUS",
+  "HTTP_SERVER_DEBUG": "Web server messages",
+  "MQTT_DEBUG": "MQTT messages",
+  "REPORT_DEBUG": "Report messages",
+  "HEAP_DEBUG": "Memory messages",
+  "SYSTEM_DEBUG": "System messages",
+  "FILTER": "Filter by port, level or text, and save to file"
+ },
+ "update": {
+  "FIRMWARE": "Update firmware from a file",
+  "WEB_UI": "Update web pages from a file",
+  "SERVER_URL": "Address of the update file",
+  "AUTO_SEARCH": "Search by itself",
+  "SEARCH_HOURS": "Search every",
+  "UPDATE_CA": "Certificate that checks the server"
+ },
+ "alarms": {
+  "ALARM_CONNECTION": "Alarm on lost connection or device",
+  "ALARM_STORAGE": "Alarm on SD card or low memory",
+  "SMS_NUMBERS": "Send alarms by SMS (GSM)",
+  "EMAIL_ADDRESSES": "Send alarms by email"
+ },
+ "water": {
+  "MOTORS_ENABLED": "Motors may run",
+  "REMOTE_ENABLED": "The web page may set the selector and switch the motors, also with the panel at OFF",
+  "SOURCE": "What decides",
+  "EXPANDER_ADDRESS": "I2C address of the TCA9555",
+  "SENSOR_LEVELS": "Height of each sensor",
+  "ON_SENSORS": "Sensor that starts the motor",
+  "OFF_LEVELS": "Level that stops the motor",
+  "HARDWIRED_MANUAL": "The switches work without this device",
+  "MISMATCH_LEVEL": "Allowed difference of both levels",
+  "REMOTE_TIME_S": "A web order ends after",
+  "LEVEL_FROM": "Where the level comes from",
+  "SENSOR_HEIGHT": "Height of the ultrasonic sensor",
+  "MOTOR_METERS": "Energy meter of each motor, for the pages"
+ }
+}

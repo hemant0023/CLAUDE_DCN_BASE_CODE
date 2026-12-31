@@ -1,0 +1,765 @@
+{
+  "ID": "SENSORS",
+  "LABEL": "Sensors",
+  "NOTE": "All industrial sensors",
+  "STEPS": [
+    {
+      "ID": "KIND",
+      "LABEL": "Kind of sensor",
+      "OPTIONS": [
+        {
+          "ID": "TEMPERATURE",
+          "LABEL": "Temperature PT100, thermocouple",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "PTA8D08", "LABEL": "Eletechsup PTA8D08, PT100", "TEMPLATE": "PTA8D08"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "T", "LABEL": "Temperature", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "TEMP_HUMIDITY",
+          "LABEL": "Temperature and humidity",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "XY-MD02", "LABEL": "XY-MD02, SHT20", "TEMPLATE": "XY-MD02"},
+                {"ID": "UT-1403", "LABEL": "UNITECH UT-1403", "TEMPLATE": "UT-1403"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "T", "LABEL": "Temperature", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1},
+                      {"NAME": "H", "LABEL": "Humidity", "UNIT": "%", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16", "SCALE": 0.1, "DECIMALS": 1}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "PRESSURE",
+          "LABEL": "Pressure",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "QDW90A", "LABEL": "QDW90A", "TEMPLATE": "QDW90A"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "P", "LABEL": "Pressure", "UNIT": "bar", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.01, "DECIMALS": 2}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "DIFF_PRESSURE",
+          "LABEL": "Differential pressure, vacuum",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "DP", "LABEL": "Differential pressure", "UNIT": "Pa", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "LEVEL",
+          "LABEL": "Level",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "PM200", "LABEL": "PM200, in the liquid", "TEMPLATE": "PM200"},
+                {"ID": "A01", "LABEL": "A01, ultrasonic, 750 cm", "TEMPLATE": "ULTRASONIC-A01"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "L", "LABEL": "Level", "UNIT": "m", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.001, "DECIMALS": 3}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "FLOW",
+          "LABEL": "Flow",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "L-MAG", "LABEL": "L-MAG, electromagnetic", "TEMPLATE": "L-MAG"},
+                {"ID": "TUF-2000", "LABEL": "TUF-2000, ultrasonic", "TEMPLATE": "TUF-2000"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "Q", "LABEL": "Flow", "UNIT": "m³/h", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "SUM", "LABEL": "Total", "UNIT": "m³", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "U32"}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "PH",
+          "LABEL": "pH",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "S-PH-01", "LABEL": "Seeed S-pH-01", "TEMPLATE": "S-PH-01"},
+                {"ID": "S-PH-ORP", "LABEL": "Seeed S-pH&ORP-01A", "TEMPLATE": "S-PH-ORP-01A"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "PH", "LABEL": "pH value", "UNIT": "pH", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.01, "DECIMALS": 2}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "ORP",
+          "LABEL": "ORP (redox)",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "RS-ORP-N01", "LABEL": "Renke RS-ORP-N01", "TEMPLATE": "RS-ORP-N01"},
+                {"ID": "S-PH-ORP", "LABEL": "Seeed S-pH&ORP-01A", "TEMPLATE": "S-PH-ORP-01A"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "ORP", "LABEL": "ORP", "UNIT": "mV", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "TDS",
+          "LABEL": "TDS and conductivity",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "S-EC-01", "LABEL": "Seeed S-EC-01", "TEMPLATE": "S-EC-01"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "TDS", "LABEL": "TDS", "UNIT": "mg/L", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+                      {"NAME": "EC", "LABEL": "Conductivity", "UNIT": "µS/cm", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "OXYGEN_WATER",
+          "LABEL": "Dissolved oxygen",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "SEN0680", "LABEL": "DFRobot SEN0680", "TEMPLATE": "SEN0680"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "DO", "LABEL": "Dissolved oxygen", "UNIT": "mg/L", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 2}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "TURBIDITY",
+          "LABEL": "Turbidity",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "S-DTS210", "LABEL": "Seeed S-DTS210-01", "TEMPLATE": "S-DTS210-01"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "TURB", "LABEL": "Turbidity", "UNIT": "NTU", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.1, "DECIMALS": 1}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "CHLORINE",
+          "LABEL": "Residual chlorine",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "SEN0712", "LABEL": "DFRobot SEN0712", "TEMPLATE": "SEN0712"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "CL", "LABEL": "Residual chlorine", "UNIT": "mg/L", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.01, "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "GAS",
+          "LABEL": "Gas",
+          "STEPS": [
+            {
+              "ID": "GAS",
+              "LABEL": "Gas",
+              "NOTE": "Not for the protection of people",
+              "OPTIONS": [
+                {
+                  "ID": "CO2",
+                  "LABEL": "CO2",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "SEN0659", "LABEL": "DFRobot SEN0659", "TEMPLATE": "SEN0659"},
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "CO2", "UNIT": "ppm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ID": "O2",
+                  "LABEL": "Oxygen",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "SEEED-O2", "LABEL": "Seeed RS485 O2", "TEMPLATE": "SEEED-O2"},
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "Oxygen", "UNIT": "%", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ID": "H2S",
+                  "LABEL": "H2S",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "H2SWS", "LABEL": "Renke H2SWS", "TEMPLATE": "H2SWS"},
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "H2S", "UNIT": "ppm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ID": "CO",
+                  "LABEL": "CO",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "CO", "UNIT": "ppm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ID": "NH3",
+                  "LABEL": "Ammonia NH3",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "Ammonia NH3", "UNIT": "ppm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ID": "LEL",
+                  "LABEL": "Methane, LPG (LEL)",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "Methane, LPG (LEL)", "UNIT": "%LEL", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ID": "VOC",
+                  "LABEL": "VOC",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "VOC", "UNIT": "ppm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ID": "OTHER",
+                  "LABEL": "Other gas",
+                  "STEPS": [
+                    {
+                      "ID": "MODEL",
+                      "LABEL": "Model",
+                      "OPTIONS": [
+                        {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                        {
+                          "ID": "OWN",
+                          "LABEL": "Other model, own registers",
+                          "DEFAULT": {"POINTS": [{"NAME": "GAS", "LABEL": "Other gas", "UNIT": "ppm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "DUST",
+          "LABEL": "Dust, PM2.5 and PM10",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "RS-FSXCS", "LABEL": "Renke RS-FSXCS", "NOTE": "Weather station", "TEMPLATE": "RS-FSXCS"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "PM25", "LABEL": "PM2.5", "UNIT": "µg/m³", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"},
+                      {"NAME": "PM10", "LABEL": "PM10", "UNIT": "µg/m³", "FUNCTION": 3, "ADDRESS": 1, "TYPE": "U16"}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "VIBRATION",
+          "LABEL": "Vibration",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "WTVB01", "LABEL": "WitMotion WTVB01-485", "TEMPLATE": "WTVB01"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "VX", "LABEL": "Vibration speed", "UNIT": "mm/s", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "GYROSCOPE",
+          "LABEL": "Gyroscope and tilt",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "WT-GYRO", "LABEL": "WitMotion, Modbus", "TEMPLATE": "WT-GYRO"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "ROLL", "LABEL": "Tilt", "UNIT": "°", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.01, "DECIMALS": 2}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "WEIGHT",
+          "LABEL": "Weight, load cell",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "QL-MT01", "LABEL": "QL-MT01", "TEMPLATE": "QL-MT01"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "NET", "LABEL": "Net weight", "UNIT": "kg", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I32"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "FORCE",
+          "LABEL": "Force, torque",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "F", "LABEL": "Force", "UNIT": "N", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "SPEED",
+          "LABEL": "Speed (rpm)",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "RPM", "LABEL": "Speed", "UNIT": "rpm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "DISTANCE",
+          "LABEL": "Distance, position",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "DHR", "LABEL": "Hinson DHR, laser", "TEMPLATE": "DHR"},
+                {"ID": "A01", "LABEL": "A01, ultrasonic", "TEMPLATE": "ULTRASONIC-A01"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "D", "LABEL": "Distance", "UNIT": "mm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "CURRENT_VOLTAGE",
+          "LABEL": "Current and voltage transducer",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "WS-AI8-V", "LABEL": "Voltage, Waveshare 8 inputs", "TEMPLATE": "WS-AI8-V"},
+                {"ID": "MT4W", "LABEL": "Autonics MT4W", "TEMPLATE": "MT4W"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.01, "DECIMALS": 2}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "WEATHER",
+          "LABEL": "Weather station",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "RS-FSXCS", "LABEL": "Renke RS-FSXCS", "TEMPLATE": "RS-FSXCS"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "T", "LABEL": "Temperature", "UNIT": "°C", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "I16", "SCALE": 0.1, "DECIMALS": 1}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "WIND",
+          "LABEL": "Wind",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "SEN0483", "LABEL": "DFRobot SEN0483, speed", "TEMPLATE": "SEN0483"},
+                {"ID": "SEN0482", "LABEL": "DFRobot SEN0482, direction", "TEMPLATE": "SEN0482"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "WS", "LABEL": "Wind speed", "UNIT": "m/s", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.1, "DECIMALS": 1}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "RAIN",
+          "LABEL": "Rain",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "RS-FSXCS", "LABEL": "Renke RS-FSXCS", "NOTE": "Weather station", "TEMPLATE": "RS-FSXCS"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "RAIN", "LABEL": "Rainfall", "UNIT": "mm", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.1, "DECIMALS": 1}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "LIGHT",
+          "LABEL": "Light",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "SEN0644", "LABEL": "DFRobot SEN0644", "TEMPLATE": "SEN0644"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {"POINTS": [{"NAME": "LUX", "LABEL": "Light", "UNIT": "lx", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U32"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "NOISE",
+          "LABEL": "Noise",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "RS-ZS-N01", "LABEL": "Renke RS-ZS-N01", "TEMPLATE": "RS-ZS-N01"},
+                {"ID": "WS-AI8-420", "LABEL": "4-20 mA, Waveshare 8 inputs", "NOTE": "For every sensor with 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "NOISE", "LABEL": "Noise", "UNIT": "dB", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.1, "DECIMALS": 1}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "SOIL",
+          "LABEL": "Soil moisture",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "S-SOIL-MT-02", "LABEL": "Seeed S-Soil MT-02", "TEMPLATE": "S-SOIL-MT-02"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "M", "LABEL": "Soil moisture", "UNIT": "%", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.1, "DECIMALS": 1}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "SWITCH",
+          "LABEL": "Switch, flame, smoke, leak",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Connected to",
+              "OPTIONS": [
+                {
+                  "ID": "PINS",
+                  "LABEL": "Pins of this device",
+                  "NOTE": "Sensors with an on and off output",
+                  "TEMPLATE": "BOARD-IO",
+                  "SET": {"PORT": "BOARD"}
+                },
+                {
+                  "ID": "OWN",
+                  "LABEL": "Input module with Modbus",
+                  "DEFAULT": {"POINTS": [{"NAME": "IN1", "LABEL": "Input 1", "FUNCTION": 2, "ADDRESS": 0, "TYPE": "BOOL"}]}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "ANALOG",
+          "LABEL": "4-20 mA and voltage inputs",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "WS-AI8-420", "LABEL": "Waveshare 8 x 4-20 mA", "TEMPLATE": "WS-AI8-420"},
+                {"ID": "WS-AI8-V", "LABEL": "Waveshare 8 x voltage", "TEMPLATE": "WS-AI8-V"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [{"NAME": "AI1", "LABEL": "Input 1", "UNIT": "mA", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16", "SCALE": 0.001, "DECIMALS": 3}]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "OTHER",
+          "LABEL": "Other sensor",
+          "NOTE": "Enter the registers from the manual of the sensor",
+          "DEFAULT": {"POINTS": [{"NAME": "VALUE", "LABEL": "Value", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "U16"}]}
+        }
+      ]
+    }
+  ]
+}

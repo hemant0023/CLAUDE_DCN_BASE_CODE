@@ -1,0 +1,6 @@
+# ESP32, 4 MB flash, no PSRAM. Used together with sdkconfig.defaults.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+# TODO: CONFIRM the partition table. There is none for 4 MB yet, see docs/CHANGES.md.
+
+# No log on a serial port, only on the web debug page. UART0 is the RS485 port.
+CONFIG_ESP_CONSOLE_NONE=y

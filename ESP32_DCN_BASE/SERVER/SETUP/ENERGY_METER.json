@@ -1,0 +1,232 @@
+{
+  "ID": "ENERGY_METER",
+  "LABEL": "Energy meter",
+  "NOTE": "Voltage, current, power and energy",
+  "STEPS": [
+    {
+      "ID": "MAKE",
+      "LABEL": "Make",
+      "OPTIONS": [
+        {
+          "ID": "SELEC",
+          "LABEL": "Selec",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "EM2M", "LABEL": "EM2M", "NOTE": "1 phase", "TEMPLATE": "EM2M"},
+                {"ID": "EM368", "LABEL": "EM368-C", "NOTE": "3 phases", "TEMPLATE": "EM368"},
+                {"ID": "EM4M", "LABEL": "EM4M", "NOTE": "3 phases", "TEMPLATE": "EM4M"},
+                {"ID": "MFM383A", "LABEL": "MFM383A", "NOTE": "3 phases", "TEMPLATE": "MFM383A"},
+                {"ID": "MFM384", "LABEL": "MFM384", "NOTE": "3 phases", "TEMPLATE": "MFM384"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "TRINITY",
+          "LABEL": "Trinity",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "POWER_PRO", "LABEL": "Power Pro", "NOTE": "3 phases", "TEMPLATE": "TRINITY"},
+                {"ID": "NF29", "LABEL": "NF29", "NOTE": "3 phases", "TEMPLATE": "NF29"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "MULTISPAN",
+          "LABEL": "Multispan",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {
+                  "ID": "OWN",
+                  "LABEL": "Own registers, from the manual",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "AUTONICS",
+          "LABEL": "Autonics",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "MT4W", "LABEL": "MT4W", "NOTE": "Panel meter, voltage or current", "TEMPLATE": "MT4W"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "SCHNEIDER",
+          "LABEL": "Schneider Electric",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "EM6400NG", "LABEL": "EM6400NG, PM2100, PM2200", "NOTE": "3 phases", "TEMPLATE": "EM6400NG"},
+                {"ID": "IEM3000", "LABEL": "iEM3000 series", "NOTE": "3 phases", "TEMPLATE": "IEM3000"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "RISHABH",
+          "LABEL": "Rishabh",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "LM1340", "LABEL": "Rish LM 1340", "NOTE": "3 phases", "TEMPLATE": "LM1340"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "EASTRON",
+          "LABEL": "Eastron",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "SDM630", "LABEL": "SDM630", "NOTE": "3 phases", "TEMPLATE": "SDM630"},
+                {"ID": "SDM120", "LABEL": "SDM120", "NOTE": "1 phase", "TEMPLATE": "SDM120"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "PEACEFAIR",
+          "LABEL": "Peacefair",
+          "STEPS": [
+            {
+              "ID": "MODEL",
+              "LABEL": "Model",
+              "OPTIONS": [
+                {"ID": "PZEM-016", "LABEL": "PZEM-014, PZEM-016", "NOTE": "1 phase", "TEMPLATE": "PZEM-016"},
+                {
+                  "ID": "OWN",
+                  "LABEL": "Other model, own registers",
+                  "DEFAULT": {
+                    "POINTS": [
+                      {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+                      {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+                      {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+                      {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ID": "OTHER",
+          "LABEL": "Other make",
+          "NOTE": "Enter the registers from the manual of the device",
+          "DEFAULT": {
+            "POINTS": [
+              {"NAME": "V", "LABEL": "Voltage", "UNIT": "V", "FUNCTION": 3, "ADDRESS": 0, "TYPE": "F32", "DECIMALS": 1},
+              {"NAME": "I", "LABEL": "Current", "UNIT": "A", "FUNCTION": 3, "ADDRESS": 2, "TYPE": "F32", "DECIMALS": 2},
+              {"NAME": "KW", "LABEL": "Power", "UNIT": "kW", "FUNCTION": 3, "ADDRESS": 4, "TYPE": "F32", "DECIMALS": 3},
+              {"NAME": "E", "LABEL": "Energy", "UNIT": "kWh", "FUNCTION": 3, "ADDRESS": 6, "TYPE": "F32", "DECIMALS": 2}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

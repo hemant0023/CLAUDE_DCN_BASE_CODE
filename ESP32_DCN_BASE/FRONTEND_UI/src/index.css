@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The colours. The branding settings change accent and header, see src/lib/branding.js. src/lib/theme.js puts data-theme on <html>. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --panel: #f3f4f6; --ink: #14110f; --mute: #5a5f6b; --line: #d9dce2;
+  --accent: #1d2bd8; --on-accent: #ffffff; --tint: #eceefe;
+  --header: #f3f4f6; --on-header: #14110f;
+  --good: #0ca30c; --good-soft: #e6f6e6; --good-ink: #0a5c0a;
+  --warn: #e09a00; --warn-soft: #fdf3dc; --warn-ink: #6b4700;
+  --bad: #d03b3b; --bad-soft: #fdeaea; --bad-ink: #8f1d1d;
+  --info: #1d2bd8; --info-soft: #eceefe; --info-ink: #1a2399;
+  --water: #2370cd; --steel: #3c3f48;
+  /* Lines and parts of a chart, checked for colour-blind readers. Do not change the order. */
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0e18; --panel: #171926; --ink: #f1f1f4; --mute: #a3a8b8; --line: #2c3042;
+  --accent: #8c96ff; --on-accent: #0d0e18; --tint: #1d2145;
+  --good: #0ca30c; --good-soft: #10281a; --good-ink: #7fdc8c;
+  --warn: #e09a00; --warn-soft: #30240c; --warn-ink: #f5c45c;
+  --bad: #f06a6a; --bad-soft: #35181e; --bad-ink: #ffa5a5;
+  --info: #8c96ff; --info-soft: #1d2145; --info-ink: #c0c6ff;
+  --water: #4b93ec; --steel: #aab0c0;
+  --s1: #4b93ec; --s2: #e8702f; --s3: #00a886; --s4: #c98a00; --s5: #d9709a; --s6: #2f9e44; --s7: #8a72f0; --s8: #e5534f;
+}
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: var(--steel) transparent; }
+  html { background: var(--bg); color: var(--ink); }
+  body { font: 15px/1.5 Inter, "Segoe UI", Roboto, system-ui, sans-serif; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+/* On the top bar, whose colour comes from the branding. */
+.bar-hover:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.bar-line { border-color: color-mix(in srgb, currentColor 25%, transparent); }
+/* A new page comes in softly instead of jumping. */
+.page-in { animation: page-in 0.18s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+.fill-in { transition: width 0.6s ease-out; }
+.card-lift { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s; }
+/* The colour of an alarm around the template of a slave comes as a style, see lib/alarmLook.js. */
+.alarm-card { transition: box-shadow 0.3s ease-out, border-color 0.3s ease-out; }
+.ring-now { animation: ring-now 1s ease-in-out infinite alternate; }
+@keyframes ring-now { from { opacity: 1; } to { opacity: 0.55; } }
+.card-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+.grow-in { transition: stroke-dasharray 0.7s ease-out, stroke-dashoffset 0.7s ease-out; }
+.move-in { transition: transform 0.7s ease-out, height 0.7s ease-out, bottom 0.7s ease-out, left 0.7s ease-out; }
+.slide-in { animation: slide-in 0.28s ease-out; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(calc(24px * var(--side, 1))); } }
+.pop-in { animation: pop-in 0.5s ease-out; transform-origin: center; transform-box: fill-box; }
+@keyframes pop-in { from { opacity: 0; transform: rotate(-70deg) scale(0.75); } }
+/* The template sets --time: the larger the value, the faster it moves. */
+.spin { animation: spin var(--time, 2s) linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.run-dash { animation: run-dash var(--time, 1s) linear infinite; }
+@keyframes run-dash { to { stroke-dashoffset: -24; } }
+.swing { animation: swing var(--time, 1s) linear infinite; }
+@keyframes swing { to { transform: translateX(-60px); } }
+.blink { animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+/* Level indicators look like rows of lamps. */
+.led { -webkit-mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px); mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px); }
+.led-up { -webkit-mask: repeating-linear-gradient(0deg, #000 0 7px, transparent 7px 9px); mask: repeating-linear-gradient(0deg, #000 0 7px, transparent 7px 9px); }
+.live-dot { animation: live-dot 2s infinite; }
+@keyframes live-dot { 0% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.7); } 100% { box-shadow: 0 0 0 10px rgb(74 222 128 / 0); } }
+.wave { animation: wave 4s linear infinite; }
+.wave-slow { animation-duration: 7s; animation-direction: reverse; }
+@keyframes wave { to { transform: translateX(88px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+/* On a phone each table row becomes a small card, and every cell carries its column name. */
+@media (max-width: 600px) {
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack table, .stack tbody, .stack tr, .stack td { display: block; width: 100%; }
+  .stack tr { padding: 8px 12px; }
+  .stack td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 4px 0; text-align: right; white-space: normal; }
+  .stack td::before { content: attr(data-label); color: var(--mute); text-align: left; flex-shrink: 0; }
+  .stack td:empty { display: none; }
+  .stack td[data-label=""] { justify-content: flex-end; }
+}
+@media print {
+  :root, [data-theme="dark"] { color-scheme: light; --bg: #fff; --panel: #f3f4f6; --ink: #14110f; --mute: #5a5f6b; --line: #d9dce2; }
+}

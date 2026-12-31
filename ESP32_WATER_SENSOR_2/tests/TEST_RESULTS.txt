@@ -1,0 +1,34 @@
+PASS syntax: PUMP_CONTROL.c (host SDK stubs)
+PASS syntax: PUMP_BOARD.c (host SDK stubs)
+PASS syntax: PUMP_METER.c (host SDK stubs)
+PASS syntax: I2C_CONFIGURATION.c (host SDK stubs)
+PASS syntax: LCD_DISPLAY.c (host SDK stubs)
+main/TCA9555_GPIO_EXT.c: In function ‘TCA9555_PrintPinConfiguration’:
+main/TCA9555_GPIO_EXT.c:632:29: warning: unused variable ‘pin’ [-Wunused-variable]
+  632 |         TCA9555_PIN_CONFIG *pin = &TCA.PIN[i];
+      |                             ^~~
+main/TCA9555_GPIO_EXT.c: In function ‘TCA9555_Task’:
+main/TCA9555_GPIO_EXT.c:810:25: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  810 | void TCA9555_Task(void *arg){
+      |                   ~~~~~~^~~
+main/TCA9555_GPIO_EXT.c: In function ‘TCA9555_INTERRUPT_isr_handler’:
+main/TCA9555_GPIO_EXT.c:866:53: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  866 |  void IRAM_ATTR TCA9555_INTERRUPT_isr_handler(void* arg){
+      |                                               ~~~~~~^~~
+PASS syntax: TCA9555_GPIO_EXT.c (host SDK stubs)
+PASS selector, independent manual and dry S1, hardware interlock veto, AUTO sources, filtering, runtime and daily CSV, meter staleness, clock jump
+main/TCA9555_GPIO_EXT.c: In function ‘TCA9555_PrintPinConfiguration’:
+main/TCA9555_GPIO_EXT.c:632:29: warning: unused variable ‘pin’ [-Wunused-variable]
+  632 |         TCA9555_PIN_CONFIG *pin = &TCA.PIN[i];
+      |                             ^~~
+main/TCA9555_GPIO_EXT.c: In function ‘TCA9555_Task’:
+main/TCA9555_GPIO_EXT.c:810:25: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  810 | void TCA9555_Task(void *arg){
+      |                   ~~~~~~^~~
+main/TCA9555_GPIO_EXT.c: In function ‘TCA9555_INTERRUPT_isr_handler’:
+main/TCA9555_GPIO_EXT.c:866:53: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  866 |  void IRAM_ATTR TCA9555_INTERRUPT_isr_handler(void* arg){
+      |                                               ~~~~~~^~~
+PASS TCA pin assignment, OFF latch preload, LED/motor bit isolation, failed write prevents stale shadow writes
+PASS RTU fragmented response, request/response CRC, wrong address, timeout, invalid address
+PASS CSV header/row alignment and stale meter field handling
